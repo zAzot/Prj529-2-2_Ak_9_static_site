@@ -1,0 +1,3402 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AK9 – Profesionāls kravas tehnikas remonts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            caret-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1d1e20;
+            background: #0a0e17;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1224px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        :root {
+            --color-primary: #673de6;
+            --color-primary-dark: #5025d1;
+            --color-accent: #00aeef;
+            --color-dark: #1d1e20;
+            --color-gray: #727586;
+            --color-gray-light: #f2f3f6;
+            --color-white: #fff;
+            --font-primary: 'Archivo', sans-serif;
+            --font-secondary: ' Inter', sans-serif; --header-height: 74px;
+            --header-height-desktop: 134px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--color-white);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+        }
+
+            .header .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+        .header__logo img {
+            height: 30px;
+            width: auto;
+        }
+
+        .header__nav {
+            display: none;
+        }
+
+        .header__nav--open {
+            display: block;
+        }
+
+        .header__nav-list {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+            .header__nav-list a {
+                font-weight: 500;
+                font-size: 1.15rem;
+                color: #000;
+                transition: color 0.2s;
+                cursor: pointer;
+            }
+
+                .header__nav-list a:hover,
+                .header__nav-list a.active {
+                    color: var(--color-accent);
+                }
+
+        .header__nav-item--dropdown {
+            position: relative;
+        }
+
+            .header__nav-item--dropdown > a::after {
+                content: '';
+            }
+
+        .header__dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--color-white);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            min-width: 200px;
+        }
+
+        .header__nav-item--dropdown:hover .header__dropdown {
+            display: block;
+        }
+
+        .header__dropdown a {
+            display: block;
+            padding: 0.3rem 0;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+            .header__dropdown a:hover {
+                color: var(--color-accent);
+            }
+
+        .burger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+            .burger span {
+                display: block;
+                width: 24px;
+                height: 2px;
+                background: #000;
+                border-radius: 2px;
+                transition: 0.3s;
+            }
+
+        .burger--open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger--open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger--open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .header__mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: var(--color-white);
+            padding: 1.5rem 1rem;
+            position: absolute;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+            gap: 1.2rem;
+        }
+
+        .header__mobile-menu--open {
+            display: flex;
+        }
+
+        .header__mobile-menu a {
+            font-weight: 500;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .header__mobile-dropdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-left: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .header__mobile-dropdown-toggle {
+            cursor: pointer;
+        }
+
+            .header__mobile-dropdown-toggle::after {
+                content: '';
+            }
+
+        .header__mobile-dropdown-toggle--open::after {
+            content: '';
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            color: #f1f4f8;
+            padding: 2rem 0;
+            overflow: hidden;
+        }
+
+        .hero__bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+            .hero__bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero__subtitle {
+            font-size: 1.3rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.7rem, 8vw, 4.7rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+            .hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .hero__desc {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2.2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            text-align: center;
+        }
+
+        .btn--primary {
+            background: var(--color-accent);
+            color: #000;
+        }
+
+            .btn--primary:hover {
+                background: #4b61a1;
+                color: #fff;
+            }
+
+        .btn--secondary {
+            background: #753b16;
+            color: #fff;
+        }
+
+            .btn--secondary:hover {
+                background: #906244;
+            }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section--dark {
+            background: #0a0e17;
+            color: #f1f4f8;
+        }
+
+        .section__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.0rem, 4vw, 3.2rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .section__desc {
+            color: #a0a3a9;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .service-card {
+            background: #1c2029;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .service-card__icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1rem;
+            background: #432e25;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+        }
+
+            .service-card__icon svg {
+                width: 32px;
+                height: 32px;
+                stroke: currentColor;
+                stroke-width: 2;
+                fill: none;
+            }
+
+        .service-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 1.15rem;
+            opacity: 0.8;
+        }
+
+        .why-us .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .why-us__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .why-us__text h2 {
+            margin-bottom: 1rem;
+        }
+
+        .why-us__text p {
+            color: #a0a3a9;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .cta {
+            background: #1e3a8a;
+            color: #f1f4f8;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .cta h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .cta p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .about-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+        }
+
+            .about-hero .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .about-hero__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+            .about-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .about-hero__desc {
+            color: #a0a3a9;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .about-competence {
+            background: #0a0e17;
+            color: #f1f4f8;
+        }
+
+            .about-competence .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .about-competence__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .about-competence__content h3 {
+            font-size: 2.0rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-competence__content p {
+            color: #a0a3a9;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .about-infrastructure {
+            background: #1e3a8a;
+            color: #f1f4f8;
+        }
+
+            .about-infrastructure .grid-3 {
+                margin-top: 2rem;
+            }
+
+        .infra-card {
+            background: #0a0e17;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .infra-card__icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1rem;
+            background: #352016;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+        }
+
+            .infra-card__icon svg {
+                width: 32px;
+                height: 32px;
+                stroke: currentColor;
+                stroke-width: 2;
+                fill: none;
+            }
+
+        .infra-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .infra-card p {
+            font-size: 1.15rem;
+            opacity: 0.8;
+        }
+
+        .about-cta {
+            background: #1c2029;
+            color: #f1f4f8;
+            text-align: left;
+            padding: 3rem 0;
+        }
+
+            .about-cta .container {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .about-cta h3 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.0rem, 3vw, 2.7rem);
+            }
+
+            .about-cta p {
+                max-width: 700px;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .pakalpojumi-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .pakalpojumi-hero .container {
+                max-width: 1224px;
+                padding: 0 16px;
+            }
+
+        .pakalpojumi-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pakalpojumi-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.7rem, 6vw, 4.7rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+        .pakalpojumi-hero__desc {
+            color: #a0a3a9;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .pakalpojumi-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pakalpojumi-hero__stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .pakalpojumi-hero__stat h2 {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: #f1f4f8;
+        }
+
+        .pakalpojumi-hero__stat p {
+            color: #a0a3a9;
+            font-size: 1.2rem;
+        }
+
+        .pakalpojumi-services {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .pakalpojumi-services .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .pakalpojumi-services .service-card--large {
+                background: #1c2029;
+                border-radius: 16px;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+                text-align: left;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+                .pakalpojumi-services .service-card--large:hover {
+                    transform: translateY(-5px);
+                }
+
+                .pakalpojumi-services .service-card--large .service-card__icon {
+                    margin: 0 0 1rem 0;
+                }
+
+                .pakalpojumi-services .service-card--large h3 {
+                    font-family: var(--font-primary);
+                    font-size: 1.7rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .pakalpojumi-services .service-card--large p {
+                    color: #a0a3a9;
+                    margin-bottom: 1rem;
+                    font-size: 1.15rem;
+                }
+
+                .pakalpojumi-services .service-card--large .btn {
+                    align-self: flex-start;
+                }
+
+        .pakalpojumi-process {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .pakalpojumi-process .process-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+
+            .pakalpojumi-process .process-step {
+                text-align: center;
+            }
+
+                .pakalpojumi-process .process-step .step-number {
+                    font-family: var(--font-primary);
+                    font-size: 2.2rem;
+                    font-weight: 700;
+                    color: var(--color-accent);
+                    margin-bottom: 0.5rem;
+                }
+
+                .pakalpojumi-process .process-step h4 {
+                    font-family: var(--font-primary);
+                    font-size: 1.4rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .pakalpojumi-process .process-step p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .pakalpojumi-cta {
+            background: #1e3a8a;
+            color: #f1f4f8;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .pakalpojumi-cta h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .pakalpojumi-cta p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .kravas-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .kravas-hero .container {
+                max-width: 1224px;
+                padding: 0 16px;
+            }
+
+            .kravas-hero .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .kravas-hero__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .kravas-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kravas-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+            .kravas-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .kravas-hero__desc {
+            color: #a0a3a9;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .kravas-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .kravas-technical {
+            background: #1e3a8a;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .kravas-technical .grid-3 {
+                margin-top: 2rem;
+            }
+
+            .kravas-technical .tech-card {
+                background: #0a0e17;
+                border-radius: 16px;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+                text-align: left;
+            }
+
+                .kravas-technical .tech-card:hover {
+                    transform: translateY(-5px);
+                }
+
+                .kravas-technical .tech-card h3 {
+                    font-family: var(--font-primary);
+                    font-size: 1.5rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .kravas-technical .tech-card p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .kravas-process {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .kravas-process .process-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+
+            .kravas-process .process-step {
+                text-align: center;
+            }
+
+                .kravas-process .process-step .step-number {
+                    font-family: var(--font-primary);
+                    font-size: 2.2rem;
+                    font-weight: 700;
+                    color: var(--color-accent);
+                    margin-bottom: 0.5rem;
+                }
+
+                .kravas-process .process-step h4 {
+                    font-family: var(--font-primary);
+                    font-size: 1.4rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .kravas-process .process-step p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .kravas-cta {
+            background: linear-gradient(180deg, #0a0e17, #13214a);
+            color: #f1f4f8;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .kravas-cta h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .kravas-cta p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .hidraulikas-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hidraulikas-hero__bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+            .hidraulikas-hero__bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .hidraulikas-hero__overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hidraulikas-hero .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1224px;
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        .hidraulikas-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hidraulikas-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.7rem, 6vw, 4.7rem);
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+        }
+
+            .hidraulikas-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .hidraulikas-hero__desc {
+            color: #a0a3a9;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.2rem;
+        }
+
+        .hidraulikas-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .hidraulikas-diagnostics {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .hidraulikas-diagnostics .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .hidraulikas-diagnostics__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .hidraulikas-diagnostics__content h2 {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            margin-bottom: 1rem;
+        }
+
+        .hidraulikas-diagnostics__content p {
+            color: #a0a3a9;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hidraulikas-cylinder {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .hidraulikas-cylinder .grid-3 {
+                margin-top: 2rem;
+            }
+
+            .hidraulikas-cylinder .cylinder-card {
+                background: #1c2029;
+                border-radius: 16px;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+                text-align: left;
+            }
+
+                .hidraulikas-cylinder .cylinder-card:hover {
+                    transform: translateY(-5px);
+                }
+
+                .hidraulikas-cylinder .cylinder-card .card-icon {
+                    width: 56px;
+                    height: 56px;
+                    margin-bottom: 1rem;
+                    background: #432e25;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--color-accent);
+                }
+
+                    .hidraulikas-cylinder .cylinder-card .card-icon svg {
+                        width: 32px;
+                        height: 32px;
+                        stroke: currentColor;
+                        stroke-width: 2;
+                        fill: none;
+                    }
+
+                .hidraulikas-cylinder .cylinder-card h3 {
+                    font-family: var(--font-primary);
+                    font-size: 1.5rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .hidraulikas-cylinder .cylinder-card p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .hidraulikas-cta {
+            background: var(--color-accent);
+            color: #0a0e17;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .hidraulikas-cta h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .hidraulikas-cta p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+            .hidraulikas-cta .btn {
+                background: #1e3a8a;
+                color: #fff;
+            }
+
+                .hidraulikas-cta .btn:hover {
+                    background: #4b61a1;
+                }
+
+        .manipulatoru-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .manipulatoru-hero .container {
+                max-width: 1224px;
+                padding: 0 16px;
+            }
+
+            .manipulatoru-hero .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .manipulatoru-hero__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .manipulatoru-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .manipulatoru-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+            .manipulatoru-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .manipulatoru-hero__desc {
+            color: #a0a3a9;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .manipulatoru-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .manipulatoru-types {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .manipulatoru-types .grid-3 {
+                margin-top: 2rem;
+            }
+
+            .manipulatoru-types .type-card {
+                background: #1c2029;
+                border-radius: 16px;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+                text-align: left;
+            }
+
+                .manipulatoru-types .type-card:hover {
+                    transform: translateY(-5px);
+                }
+
+                .manipulatoru-types .type-card .card-icon {
+                    width: 56px;
+                    height: 56px;
+                    margin-bottom: 1rem;
+                    background: #432e25;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--color-accent);
+                }
+
+                    .manipulatoru-types .type-card .card-icon svg {
+                        width: 32px;
+                        height: 32px;
+                        stroke: currentColor;
+                        stroke-width: 2;
+                        fill: none;
+                    }
+
+                .manipulatoru-types .type-card h3 {
+                    font-family: var(--font-primary);
+                    font-size: 1.5rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .manipulatoru-types .type-card p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .manipulatoru-safety {
+            background: #1e3a8a;
+            color: #f1f4f8;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .manipulatoru-safety h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .manipulatoru-safety p {
+                max-width: 700px;
+                margin: 0 auto;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .manipulatoru-cta {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .manipulatoru-cta .container {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .manipulatoru-cta h3 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.0rem, 3vw, 2.7rem);
+            }
+
+            .manipulatoru-cta p {
+                max-width: 700px;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+        .metinasanas-hero {
+            background: linear-gradient(135deg, #0a0e17, #13214a);
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .metinasanas-hero .container {
+                max-width: 1224px;
+                padding: 0 16px;
+            }
+
+            .metinasanas-hero .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .metinasanas-hero__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .metinasanas-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metinasanas-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+            .metinasanas-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .metinasanas-hero__desc {
+            color: #a0a3a9;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .metinasanas-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .metinasanas-types {
+            background: #1c2029;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .metinasanas-types .grid-3 {
+                margin-top: 2rem;
+            }
+
+            .metinasanas-types .weld-card {
+                background: #0a0e17;
+                border-radius: 16px;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+                text-align: left;
+            }
+
+                .metinasanas-types .weld-card:hover {
+                    transform: translateY(-5px);
+                }
+
+                .metinasanas-types .weld-card .card-icon {
+                    width: 56px;
+                    height: 56px;
+                    margin-bottom: 1rem;
+                    background: #352016;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--color-accent);
+                }
+
+                    .metinasanas-types .weld-card .card-icon svg {
+                        width: 32px;
+                        height: 32px;
+                        stroke: currentColor;
+                        stroke-width: 2;
+                        fill: none;
+                    }
+
+                .metinasanas-types .weld-card h4 {
+                    font-family: var(--font-primary);
+                    font-size: 1.4rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .metinasanas-types .weld-card p {
+                    color: #a0a3a9;
+                    font-size: 1.1rem;
+                }
+
+        .metinasanas-durability {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 4rem 0;
+        }
+
+            .metinasanas-durability .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+        .metinasanas-durability__image img {
+            border-radius: 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .metinasanas-durability__content h2 {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            margin-bottom: 1rem;
+        }
+
+        .metinasanas-durability__content p {
+            color: #a0a3a9;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .metinasanas-cta {
+            background: var(--color-accent);
+            color: #0a0e17;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+            .metinasanas-cta h2 {
+                font-family: var(--font-primary);
+                font-size: clamp(2.2rem, 4vw, 3.2rem);
+                margin-bottom: 1rem;
+            }
+
+            .metinasanas-cta p {
+                max-width: 600px;
+                margin: 0 auto 2rem;
+                opacity: 0.9;
+                font-size: 1.2rem;
+            }
+
+            .metinasanas-cta .btn {
+                background: #1e3a8a;
+                color: #fff;
+            }
+
+                .metinasanas-cta .btn:hover {
+                    background: #4b61a1;
+                }
+
+        .kontakti-hero {
+            background: #0a0e17;
+            color: #f1f4f8;
+            padding: 3rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+            .kontakti-hero .container {
+                max-width: 1224px;
+                padding: 0 16px;
+            }
+
+        .kontakti-hero__subtitle {
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .kontakti-hero__title {
+            font-family: var(--font-primary);
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+            .kontakti-hero__title .highlight {
+                color: var(--color-accent);
+            }
+
+        .kontakti-hero__desc {
+            color: #a0a3a9;
+            max-width: 700px;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .kontakti-hero__buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-call {
+            background-color: #00aeef;
+            color: #000000;
+            border-radius: 12px;
+            padding: 0.9rem 2.2rem;
+            font-weight: 600;
+            transition: transform 0.15s ease, filter 0.2s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.15rem;
+        }
+
+            .btn-call:hover {
+                filter: brightness(1.1);
+            }
+
+            .btn-call:active {
+                transform: scale(0.97);
+            }
+
+        .btn-whatsapp {
+            background-color: #753b16;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 0.9rem 2.2rem;
+            font-weight: 600;
+            transition: transform 0.15s ease, filter 0.2s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.15rem;
+        }
+
+            .btn-whatsapp:hover {
+                filter: brightness(1.1);
+            }
+
+            .btn-whatsapp:active {
+                transform: scale(0.97);
+            }
+
+        .toast-notification {
+            position: fixed;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #1c2029;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 10px;
+            border-bottom: 3px solid #00aeef;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            font-weight: 500;
+            font-size: 1.15rem;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        }
+
+            .toast-notification.active {
+                top: 30px;
+                opacity: 1;
+            }
+
+        .toast-icon {
+            color: #00aeef;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+
+        .contacts-section {
+            background: #0f1319;
+            padding-bottom: 40px;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: start;
+            margin-bottom: 60px;
+        }
+
+        .contacts-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .contacts-text .subtitle {
+                text-transform: uppercase;
+                font-size: 16px;
+                letter-spacing: 1.5px;
+                color: #8a94a6;
+                margin-bottom: 25px;
+                font-weight: 600;
+            }
+
+            .contacts-text .main-title {
+                font-size: 47px;
+                font-weight: 700;
+                line-height: 1.2;
+                margin-bottom: 30px;
+                letter-spacing: -0.5px;
+                color: #ffffff;
+            }
+
+            .contacts-text .description {
+                font-size: 19px;
+                color: #b0b8c6;
+                max-width: 480px;
+                line-height: 1.5;
+            }
+
+        .map-container {
+            width: 100%;
+            height: 380px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+            .map-container iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+            }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding-top: 40px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 75px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            font-size: 17px;
+            color: #8a94a6;
+            line-height: 1.4;
+        }
+
+        .site-footer {
+            background-color: #0b0e14;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-line {
+            width: 35px;
+            height: 3px;
+            background-color: #00a8ff;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo {
+            font-size: 49px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-desc {
+            font-size: 18px;
+            color: #8a94a6;
+            max-width: 320px;
+        }
+
+        .footer-heading {
+            color: #00a8ff;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .footer-links,
+        .footer-info {
+            list-style: none;
+        }
+
+            .footer-links li,
+            .footer-info li {
+                margin-bottom: 12px;
+                font-size: 18px;
+            }
+
+            .footer-links a {
+                color: #ffffff;
+                text-decoration: none;
+                text-transform: uppercase;
+                font-weight: 600;
+                transition: color 0.2s ease;
+                cursor: pointer;
+            }
+
+                .footer-links a:hover {
+                    color: #00a8ff;
+                }
+
+            .footer-info li {
+                color: #ffffff;
+            }
+
+        @media (max-width: 992px) {
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contacts-text .main-title {
+                font-size: 35px;
+            }
+
+            .stat-number {
+                font-size: 55px;
+            }
+
+            .map-container {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contacts-text .main-title {
+                font-size: 31px;
+            }
+
+            .stat-number {
+                font-size: 43px;
+            }
+
+            .brand-logo {
+                font-size: 39px;
+            }
+
+            .map-container {
+                height: 200px;
+            }
+        }
+
+        @media (min-width: 921px) {
+            .header__nav {
+                display: block;
+            }
+
+            .burger {
+                display: none;
+            }
+
+            .header__mobile-menu {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .header__nav {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 3rem 0;
+            }
+
+            .why-us .grid-2,
+            .about-hero .grid-2,
+            .about-competence .grid-2,
+            .kravas-hero .grid-2,
+            .hidraulikas-diagnostics .grid-2,
+            .manipulatoru-hero .grid-2,
+            .metinasanas-hero .grid-2,
+            .metinasanas-durability .grid-2,
+            .kontakti-hero .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .kravas-hero__image,
+            .hidraulikas-diagnostics__image,
+            .manipulatoru-hero__image,
+            .metinasanas-hero__image,
+            .metinasanas-durability__image,
+            .kontakti-hero__image {
+                order: -1;
+            }
+
+            .pakalpojumi-services .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .pakalpojumi-process .process-grid,
+            .kravas-process .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer .container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer__bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-hero .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .about-hero__image {
+                order: -1;
+            }
+
+            .pakalpojumi-hero__stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hidraulikas-hero__buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .manipulatoru-hero__buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .manipulatoru-cta .container {
+                align-items: center;
+                text-align: center;
+            }
+
+            .metinasanas-hero__buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .kontakti-hero__buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__title {
+                font-size: 2.5rem;
+            }
+
+            .hero__buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+            .pakalpojumi-process .process-grid,
+            .kravas-process .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+            .fade.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#" class="header__logo" onclick="showPage('home')">
+                <img src="/resources/chatgpt-image-3-d-nd1-2.-2026-d3.-17_13_11-l2js6Gkjz4R_ccQd.avif" alt="AK9" />
+            </a>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li><a class="active" data-page="home" onclick="showPage('home')" data-i18n="nav.home">Sākums</a></li>
+                    <li><a data-page="about" onclick="showPage('about')" data-i18n="nav.about">Par mums</a></li>
+                    <li class="header__nav-item--dropdown">
+                        <a onclick="showPage('pakalpojumi')" data-i18n="nav.services">Pakalpojumi</a>
+                        <ul class="header__dropdown">
+                            <li><a onclick="showPage('kravas-auto-remonts')" data-i18n="nav.service1">Kravas auto remonts</a></li>
+                            <li><a onclick="showPage('hidraulikas-remonts')" data-i18n="nav.service2">Hidraulikas remonts</a></li>
+                            <li><a onclick="showPage('manipulatoru-remonts')" data-i18n="nav.service3">Manipulatoru remonts</a></li>
+                            <li><a onclick="showPage('metinasanas-darbi')" data-i18n="nav.service4">Metināšanas darbi</a></li>
+                        </ul>
+                    </li>
+                    <li><a data-page="kontakti" onclick="showPage('kontakti')" data-i18n="nav.contacts">Kontakti</a></li>
+                    <li class="header__nav-item--dropdown">
+                        <a data-i18n="nav.language">Valoda</a>
+                        <ul class="header__dropdown" id="langDropdown">
+                            <li><a onclick="setLanguage('lv')" data-lang="lv">Latviešu</a></li>
+                            <li><a onclick="setLanguage('en')" data-lang="en">English</a></li>
+                            <li><a onclick="setLanguage('ru')" data-lang="ru">Русский</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <button class="burger" id="burger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="header__mobile-menu" id="mobileMenu">
+            <a onclick="showPage('home'); closeMobileMenu();" data-i18n="nav.home">Sākums</a>
+            <a onclick="showPage('about'); closeMobileMenu();" data-i18n="nav.about">Par mums</a>
+            <div>
+                <span class="header__mobile-dropdown-toggle" id="mobileDropdownToggle" data-i18n="nav.services">Pakalpojumi</span>
+                <div class="header__mobile-dropdown" id="mobileDropdown">
+                    <a onclick="showPage('kravas-auto-remonts'); closeMobileMenu();" data-i18n="nav.service1">Kravas auto remonts</a>
+                    <a onclick="showPage('hidraulikas-remonts'); closeMobileMenu();" data-i18n="nav.service2">Hidraulikas remonts</a>
+                    <a onclick="showPage('manipulatoru-remonts'); closeMobileMenu();" data-i18n="nav.service3">Manipulatoru remonts</a>
+                    <a onclick="showPage('metinasanas-darbi'); closeMobileMenu();" data-i18n="nav.service4">Metināšanas darbi</a>
+                </div>
+            </div>
+            <div>
+                <span class="header__mobile-dropdown-toggle" id="mobileLangToggle" data-i18n="nav.language">Valoda</span>
+                <div class="header__mobile-dropdown" id="mobileLangDropdown">
+                    <a onclick="setLanguage('lv'); closeMobileMenu();">Latviešu</a>
+                    <a onclick="setLanguage('en'); closeMobileMenu();">English</a>
+                    <a onclick="setLanguage('ru'); closeMobileMenu();">Русский</a>
+                </div>
+            </div>
+            <a onclick="showPage('kontakti'); closeMobileMenu();" data-i18n="nav.contacts">Kontakti</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page active" id="page-home">
+            <section class="hero" id="hero">
+                <div class="hero__bg">
+                    <img src="/resources/docqzg-SiA7EP1jqZFSTODg_ccQd.avif" alt="Hero background" loading="lazy" />
+                    <div class="hero__overlay"></div>
+                </div>
+                <div class="container">
+                    <p class="hero__subtitle fade" data-i18n="hero.subtitle">AK9 SERVISA CENTRS</p>
+                    <h1 class="hero__title fade" data-i18n="hero.title">Profesionāls <span class="highlight" data-i18n="hero.title.highlight">kravas tehnikas</span> remonts</h1>
+                    <p class="hero__desc fade" data-i18n="hero.desc">Veicam precīzu diagnostiku, mezglu restaurāciju un tehnisko apkopi smagajai transporta tehnikai. Novēršam bojājumus ātri, samazinot dīkstāves laiku līdz minimumam.</p>
+                    <div class="hero__buttons fade">
+                        <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="hero.btn1">Pieteikt remontu</a>
+                        <a href="#" class="btn btn--secondary" onclick="showPage('pakalpojumi')" data-i18n="hero.btn2">Mūsu pakalpojumi</a>
+                    </div>
+                </div>
+            </section>
+            <section class="section section--dark" id="pakalpojumi">
+                <div class="container">
+                    <p class="section__subtitle fade" data-i18n="services.subtitle">MŪSU KOMPETENCE</p>
+                    <h2 class="section__title fade" data-i18n="services.title">Specializētie remonta pakalpojumi</h2>
+                    <p class="section__desc fade" data-i18n="services.desc">Nodrošinām pilna cikla tehnisko atbalstu transporta un loģistikas uzņēmumiem. Katrs mezgls tiek pārbaudīts slodzes testos, garantējot ilgstošu ekspluatācijas drošību.</p>
+                    <div class="grid-3">
+                        <div class="service-card fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" /><polygon points="16,8 20,8 23,11 23,16 16,16" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg></div>
+                            <h4 data-i18n="services.card1.title">Kravas auto remonts</h4>
+                            <p data-i18n="services.card1.desc">Ritošās daļas, bremžu sistēmu un dzinēju remonts smagajam transportam.</p>
+                        </div>
+                        <div class="service-card fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" /></svg></div>
+                            <h4 data-i18n="services.card2.title">Hidraulikas serviss</h4>
+                            <p data-i18n="services.card2.desc">Sistēmu diagnostika, cilindru restaurācija un šļūteņu nomaiņa.</p>
+                        </div>
+                        <div class="service-card fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></div>
+                            <h4 data-i18n="services.card3.title">Manipulatoru remonts</h4>
+                            <p data-i18n="services.card3.desc">Hidromanipulatoru un celtņu mehānisko un elektronisko mezglu remonts.</p>
+                        </div>
+                        <div class="service-card fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h4 data-i18n="services.card4.title">Metināšanas darbi</h4>
+                            <p data-i18n="services.card4.desc">Augstas izturības alumīnija un tērauda metināšana kravas auto rāmjiem.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section section--dark why-us" id="why-us">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="why-us__image fade"><img src="/resources/bw1zdg-qR8iMFE9yiuAvP6F_ccQd.avif" alt="Mechanic working" loading="lazy" /></div>
+                        <div class="why-us__text fade">
+                            <p class="section__subtitle" data-i18n="whyus.subtitle">KĀPĒC AK9</p>
+                            <h2 class="section__title" data-i18n="whyus.title">Tehniskā jauda un precizitāte</h2>
+                            <p data-i18n="whyus.p1">AK9 apvieno augstākā līmeņa elektronisko diagnostiku ar smago mezglu mehānisko remontu. Mūsu speciālisti veic sarežģītu hidraulisko sistēmu restaurāciju un augstas izturības metināšanas darbus.</p>
+                            <p data-i18n="whyus.p2">Katrs remonts tiek veikts, stingri ievērojot ražotāja tehniskos standartus, lai nodrošinātu maksimālu mezglu resursu un drošību smagos slodzes apstākļos Latvijas ceļos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="cta" id="cta">
+                <div class="container">
+                    <h2 class="fade" data-i18n="cta.title">Samaziniet tehnikas dīkstāvi</h2>
+                    <p class="fade" data-i18n="cta.desc">Sazinieties ar mūsu servisa inženieriem, lai saskaņotu diagnostikas laiku. Palīdzēsim novērst problēmas pirms tās aptur jūsu flotes darbu.</p>
+                    <a href="#" class="btn btn--primary fade" style="background:#f1f4f8; color:#000;" onclick="showPage('kontakti')" data-i18n="cta.btn">Pieteikt remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-about">
+            <section class="about-hero" id="about-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="about-hero__content fade">
+                            <span class="section__subtitle" style="color: var(--color-accent);" data-i18n="about.hero.subtitle">Tehniskā autoritāte</span>
+                            <h1 class="about-hero__title" data-i18n="about.hero.title">Precīzs <span class="highlight" data-i18n="about.hero.title.highlight">smagās tehnikas</span> remonts</h1>
+                            <p class="about-hero__desc" data-i18n="about.hero.desc">AK9 nodrošina industriāla līmeņa diagnostiku, hidraulikas restaurāciju un ritošās daļas kapitālo remontu. Mēs novēršam dīkstāvi, atjaunojot mezglus ar garantētu izturību un precizitāti.</p>
+                            <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="about.hero.btn">Pieteikt remontu</a>
+                        </div>
+                        <div class="about-hero__image fade">
+                            <img src="/resources/vz5hka-vdnP1NxyTbjCh5xB_qnAA.avif" srcset="/resources/vz5hka-vdnP1NxyTbjCh5xB_003_qnAA.avif 328w, /resources/vz5hka-vdnP1NxyTbjCh5xB_qnAA.avif 656w, /resources/vz5hka-vdnP1NxyTbjCh5xB_006_qnAA.avif 861w, /resources/vz5hka-vdnP1NxyTbjCh5xB_008_qnAA.avif 984w, /resources/vz5hka-vdnP1NxyTbjCh5xB_qnAA.avif 612w, /resources/vz5hka-vdnP1NxyTbjCh5xB_010_qnAA.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Heavy truck chassis on lift" loading="eager" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="about-competence section" id="about-kompetence">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="about-competence__image fade">
+                            <img src="/resources/hmxa7c-fiTZ4F2ElJLLxQEM_qnAA.avif" srcset="/resources/hmxa7c-fiTZ4F2ElJLLxQEM_004_qnAA.avif 328w, /resources/hmxa7c-fiTZ4F2ElJLLxQEM_qnAA.avif 656w, /resources/hmxa7c-fiTZ4F2ElJLLxQEM_009_qnAA.avif 861w, /resources/hmxa7c-fiTZ4F2ElJLLxQEM_007_qnAA.avif 984w, /resources/hmxa7c-fiTZ4F2ElJLLxQEM_qnAA.avif 612w, /resources/hmxa7c-fiTZ4F2ElJLLxQEM_006_qnAA.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Mechanic inspecting hydraulic valve" loading="lazy" />
+                        </div>
+                        <div class="about-competence__content fade">
+                            <span class="section__subtitle" style="color: var(--color-accent);" data-i18n="about.competence.subtitle">Inženieru kompetence</span>
+                            <h3 data-i18n="about.competence.title">Sarežģītu mezglu restaurācija</h3>
+                            <p data-i18n="about.competence.p1">Mūsu komandu veido pieredzējuši hidraulikas inženieri un smagās tehnikas mehāniķi ar gadu desmitos uzkrātu praksi. Katrs speciālists pārzina specifiskus mezglus, nodrošinot augstāko precizitāti dzinēju, transmisiju un hidromanipulatoru atjaunošanā.</p>
+                            <p data-i18n="about.competence.p2">Mēs veicam pilna cikla remontu – no elektroniskās diagnostikas līdz pat sarežģītiem metināšanas darbiem, garantējot drošu tehnikas darbību slodzes apstākļos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="about-infrastructure section" id="about-infrastruktura">
+                <div class="container">
+                    <span class="section__subtitle fade" style="color: #fff;" data-i18n="about.infra.subtitle">Tehniskais nodrošinājums</span>
+                    <h2 class="section__title fade" data-i18n="about.infra.title">Industriāla jauda un precizitāte</h2>
+                    <p class="section__desc fade" style="color: #fff; max-width: 100%;" data-i18n="about.infra.desc">Mūsu servisa centrs ir aprīkots ar modernākajām diagnostikas iekārtām un specializētiem stendiem hidraulisko sistēmu slodzes testiem, nodrošinot pilnīgu mezglu pārbaudi pirms nodošanas ekspluatācijā.</p>
+                    <div class="grid-3">
+                        <div class="infra-card fade">
+                            <div class="infra-card__icon"><svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></div>
+                            <h4 data-i18n="about.infra.card1.title">Diagnostikas stendi</h4>
+                            <p data-i18n="about.infra.card1.desc">Sistēmu pārbaude reāllaikā, fiksējot spiediena un darbības novirzes pirmajā stundā.</p>
+                        </div>
+                        <div class="infra-card fade">
+                            <div class="infra-card__icon"><svg viewBox="0 0 48 48"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h4 data-i18n="about.infra.card2.title">Slodzes testi</h4>
+                            <p data-i18n="about.infra.card2.desc">Restaurēto hidraulisko cilindru un sūkņu pārbaude maksimālas slodzes apstākļos.</p>
+                        </div>
+                        <div class="infra-card fade">
+                            <div class="infra-card__icon"><svg viewBox="0 0 48 48"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></div>
+                            <h4 data-i18n="about.infra.card3.title">Metināšanas cehs</h4>
+                            <p data-i18n="about.infra.card3.desc">Sertificēti alumīnija un tērauda metināšanas darbi rāmju un virsbūvju stiprināšanai.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="about-cta" id="about-kontakti">
+                <div class="container">
+                    <h3 class="fade" data-i18n="about.cta.title">Samaziniet tehnikas dīkstāvi</h3>
+                    <p class="fade" data-i18n="about.cta.desc">Sazinieties ar mūsu servisa inženieriem jau šodien, lai saskaņotu diagnostikas laiku vai saņemtu operatīvu tehnisko konsultāciju par nepieciešamajiem remontdarbiem.</p>
+                    <a href="#" class="btn btn--primary fade" style="background: var(--color-accent); color: #000; align-self: flex-start;" onclick="showPage('kontakti')" data-i18n="about.cta.btn">Sazināties ar mums</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-pakalpojumi">
+            <section class="pakalpojumi-hero" id="pakalpojumi-hero">
+                <div class="container">
+                    <p class="pakalpojumi-hero__subtitle fade" data-i18n="pakalpojumi.hero.subtitle">AK9 SERVISA CENTRS</p>
+                    <h1 class="pakalpojumi-hero__title fade" data-i18n="pakalpojumi.hero.title">Smagās tehnikas un <span style="color: var(--color-accent);" data-i18n="pakalpojumi.hero.title.highlight">hidraulikas</span> remonts</h1>
+                    <p class="pakalpojumi-hero__desc fade" data-i18n="pakalpojumi.hero.desc">Profesionāls kravas automašīnu, manipulatoru un hidraulisko sistēmu serviss. Nodrošinām precīzu diagnostiku un mezglu restaurāciju, samazinot dīkstāves laiku līdz minimumam.</p>
+                    <div class="pakalpojumi-hero__buttons fade">
+                        <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="pakalpojumi.hero.btn1">Pieteikt diagnostiku</a>
+                        <a href="#" class="btn btn--secondary" onclick="showPage('kontakti')" data-i18n="pakalpojumi.hero.btn2">Sazināties</a>
+                    </div>
+                    <div class="pakalpojumi-hero__stats fade">
+                        <div class="pakalpojumi-hero__stat">
+                            <h2 data-i18n="pakalpojumi.hero.stat1.val">100%</h2>
+                            <p data-i18n="pakalpojumi.hero.stat1.label">Garantēta precizitāte</p>
+                        </div>
+                        <div class="pakalpojumi-hero__stat">
+                            <h2 data-i18n="pakalpojumi.hero.stat2.val">&lt; 24h</h2>
+                            <p data-i18n="pakalpojumi.hero.stat2.label">Ekspresdiagnostika</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="pakalpojumi-services section" id="pakalpojumi-services">
+                <div class="container">
+                    <p class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="pakalpojumi.services.subtitle">MŪSU KOMPETENCE</p>
+                    <h2 class="section__title fade" data-i18n="pakalpojumi.services.title">Specializētie remonta pakalpojumi</h2>
+                    <p class="section__desc fade" data-i18n="pakalpojumi.services.desc">Katrs mezgls tiek remontēts, izmantojot profesionālas iekārtas un augstākās izturības materiālus. Mēs garantējam darbu precizitāti un ilgmūžību.</p>
+                    <div class="grid-2">
+                        <div class="service-card--large fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" /><polygon points="16,8 20,8 23,11 23,16 16,16" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" /></svg></div>
+                            <h3 data-i18n="pakalpojumi.services.card1.title">Kravas auto remonts</h3>
+                            <p data-i18n="pakalpojumi.services.card1.desc">Pilna ritošās daļas un bremžu sistēmu sakārtošana. Veicam dzinēju un transmisiju kapitālo remontu, nodrošinot maksimālu dzinējspēku un gaitas drošību.</p>
+                            <a href="#" class="btn btn--primary" style="background: var(--color-accent); color: #000; padding: 0.6rem 1.5rem;" onclick="showPage('kontakti')" data-i18n="pakalpojumi.services.card1.btn">Uzzināt vairāk</a>
+                        </div>
+                        <div class="service-card--large fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" /></svg></div>
+                            <h3 data-i18n="pakalpojumi.services.card2.title">Hidraulikas remonts</h3>
+                            <p data-i18n="pakalpojumi.services.card2.desc">Sistēmu diagnostika, hidraulisko cilindru restaurācija un augstspiediena šļūteņu operatīva nomaiņa. Atjaunojam darba spiedienu un novēršam jebkādas noplūdes.</p>
+                            <a href="#" class="btn btn--primary" style="background: var(--color-accent); color: #000; padding: 0.6rem 1.5rem;" onclick="showPage('kontakti')" data-i18n="pakalpojumi.services.card2.btn">Uzzināt vairāk</a>
+                        </div>
+                        <div class="service-card--large fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></div>
+                            <h3 data-i18n="pakalpojumi.services.card3.title">Manipulatoru remonts</h3>
+                            <p data-i18n="pakalpojumi.services.card3.desc">Hidromanipulatoru un celtņu mehānisko mezglu atjaunošana. Veicam elektronikas diagnostiku un vadības sistēmu kalibrēšanu drošam darbam.</p>
+                            <a href="#" class="btn btn--primary" style="background: var(--color-accent); color: #000; padding: 0.6rem 1.5rem;" onclick="showPage('kontakti')" data-i18n="pakalpojumi.services.card3.btn">Uzzināt vairāk</a>
+                        </div>
+                        <div class="service-card--large fade">
+                            <div class="service-card__icon"><svg viewBox="0 0 24 24"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h3 data-i18n="pakalpojumi.services.card4.title">Metināšanas darbi</h3>
+                            <p data-i18n="pakalpojumi.services.card4.desc">Profesionāla alumīnija un tērauda metināšana kravas auto virsbūvēm un rāmjiem. Atjaunojam nesošo konstrukciju izturību un sagatavojam tehniku slodzei.</p>
+                            <a href="#" class="btn btn--primary" style="background: var(--color-accent); color: #000; padding: 0.6rem 1.5rem;" onclick="showPage('kontakti')" data-i18n="pakalpojumi.services.card4.btn">Uzzināt vairāk</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="pakalpojumi-process section" id="pakalpojumi-process">
+                <div class="container">
+                    <p class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="pakalpojumi.process.subtitle">DARBA GAITA</p>
+                    <h2 class="section__title fade" data-i18n="pakalpojumi.process.title">Soli pa solim līdz gatavībai</h2>
+                    <div class="process-grid fade">
+                        <div class="process-step">
+                            <div class="step-number">01</div>
+                            <h4 data-i18n="pakalpojumi.process.step1.title">Rūpīga diagnostika</h4>
+                            <p data-i18n="pakalpojumi.process.step1.desc">Lokalizējam bojājumus un pārbaudām spiedienu sistēmā, izmantojot modernas mērierīces.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">02</div>
+                            <h4 data-i18n="pakalpojumi.process.step2.title">Tāmes saskaņošana</h4>
+                            <p data-i18n="pakalpojumi.process.step2.desc">Sagatavojam precīzu darbu plānu un saskaņojam izmaksas pirms jebkādu remontdarbu uzsākšanas.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">03</div>
+                            <h4 data-i18n="pakalpojumi.process.step3.title">Mezglu restaurācija</h4>
+                            <p data-i18n="pakalpojumi.process.step3.desc">Veicam profesionālu detaļu atjaunošanu, metināšanu un hidraulisko komponentu montāžu.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">04</div>
+                            <h4 data-i18n="pakalpojumi.process.step4.title">Slodzes testi</h4>
+                            <p data-i18n="pakalpojumi.process.step4.desc">Pirms tehnikas nodošanas veicam spiediena un izturības pārbaudes reālos darba apstākļos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="pakalpojumi-cta" id="pakalpojumi-cta">
+                <div class="container">
+                    <h2 class="fade" data-i18n="pakalpojumi.cta.title">Samaziniet dīkstāves laiku</h2>
+                    <p class="fade" data-i18n="pakalpojumi.cta.desc">Sazinieties ar mūsu servisa inženieriem, lai vienotos par ekspresdiagnostiku vai plānotu apkopi. Mēs nodrošināsim tehnikas gatavību darbam.</p>
+                    <a href="#" class="btn btn--primary fade" style="background:#f1f4f8; color:#000;" onclick="showPage('kontakti')" data-i18n="pakalpojumi.cta.btn">Pieteikt remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-kravas-auto-remonts">
+            <section class="kravas-hero" id="kravas-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="kravas-hero__image fade">
+                            <img src="/resources/msxd8g-aTrYp3SN0AZ1NZGc_CnIV.avif" srcset="/resources/msxd8g-aTrYp3SN0AZ1NZGc_003_CnIV.avif 328w, /resources/msxd8g-aTrYp3SN0AZ1NZGc_002_CnIV.avif 656w, /resources/msxd8g-aTrYp3SN0AZ1NZGc_009_CnIV.avif 861w, /resources/msxd8g-aTrYp3SN0AZ1NZGc_010_CnIV.avif 984w, /resources/msxd8g-aTrYp3SN0AZ1NZGc_002_CnIV.avif 612w, /resources/msxd8g-aTrYp3SN0AZ1NZGc_008_CnIV.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Dramatic industrial photography, detailed close-up of a heavy-duty truck chassis on a hydraulic lift in a clean modern workshop, cool ambient light with orange work light highlights, 35mm." loading="eager" />
+                        </div>
+                        <div class="kravas-hero__content fade">
+                            <span class="kravas-hero__subtitle" data-i18n="kravas.hero.subtitle">INDUSTRIĀLAIS SERVISS</span>
+                            <h1 class="kravas-hero__title" data-i18n="kravas.hero.title"><span class="highlight" data-i18n="kravas.hero.title.highlight">Kravas auto</span> un ritošās daļas remonts</h1>
+                            <p class="kravas-hero__desc" data-i18n="kravas.hero.desc">Precīza diagnostika, mezglu restaurācija un regulāras apkopes smagajai tehnikai. Novēršam dīkstāves riskus un garantējam drošību uz ceļa.</p>
+                            <div class="kravas-hero__buttons">
+                                <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="kravas.hero.btn1">Pieteikt remontu</a>
+                                <a href="#" class="btn btn--secondary" onclick="showPage('kontakti')" data-i18n="kravas.hero.btn2">Sazināties</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="kravas-technical section" id="kravas-technical">
+                <div class="container">
+                    <span class="section__subtitle fade" style="color: #fff;" data-i18n="kravas.tech.subtitle">TEHNISKĀ KOMPETENCE</span>
+                    <h2 class="section__title fade" data-i18n="kravas.tech.title">Sistēmu mezglu atjaunošana</h2>
+                    <p class="section__desc fade" style="color: #fff; max-width: 100%;" data-i18n="kravas.tech.desc">Mūsu inženieri un mehāniķi veic pilna cikla smagā transporta mezglu remontu, izmantojot specializētas diagnostikas iekārtas un sertificētas rezerves daļas.</p>
+                    <div class="grid-3">
+                        <div class="tech-card fade">
+                            <h3 data-i18n="kravas.tech.card1.title">Ritošā daļa un bremzes</h3>
+                            <p data-i18n="kravas.tech.card1.desc">Bremžu suportu restaurācija, suportu vadīklu maiņa un ritošās daļas mezglu pilnīga diagnostika uz stenda.</p>
+                        </div>
+                        <div class="tech-card fade">
+                            <h3 data-i18n="kravas.tech.card2.title">Dzinēju kapitālais remonts</h3>
+                            <p data-i18n="kravas.tech.card2.desc">Dzinēja bloka slīpēšana, kloķvārpstas pārbaude un degvielas sistēmas sprauslu kalibrēšana maksimālai jaudai.</p>
+                        </div>
+                        <div class="tech-card fade">
+                            <h3 data-i18n="kravas.tech.card3.title">Transmisijas mezgli</h3>
+                            <p data-i18n="kravas.tech.card3.desc">Manuālo un automātisko ātrumkārbu remonts, reduktoru regulēšana un jaunu zobratu mezglu montāža.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="kravas-process section" id="kravas-process">
+                <div class="container">
+                    <p class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="kravas.process.subtitle">DARBA GAITA</p>
+                    <h2 class="section__title fade" data-i18n="kravas.process.title">Remonta gaita soli pa solim</h2>
+                    <div class="process-grid fade">
+                        <div class="process-step">
+                            <div class="step-number">01</div>
+                            <h4 data-i18n="kravas.process.step1.title">Datorizēta diagnostika</h4>
+                            <p data-i18n="kravas.process.step1.desc">Nolasām kļūdas un analizējam datus reāllaikā, lai precīzi noteiktu bojājumu.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">02</div>
+                            <h4 data-i18n="kravas.process.step2.title">Tāmes saskaņošana</h4>
+                            <p data-i18n="kravas.process.step2.desc">Sagatavojam detalizētu nepieciešamo detaļu un darbu sarakstu pirms remonta uzsākšanas.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">03</div>
+                            <h4 data-i18n="kravas.process.step3.title">Mezglu restaurācija</h4>
+                            <p data-i18n="kravas.process.step3.desc">Veicam profesionālu mehānisko daļu remontu, izmantojot specializētus instrumentus.</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">04</div>
+                            <h4 data-i18n="kravas.process.step4.title">Slodzes testi</h4>
+                            <p data-i18n="kravas.process.step4.desc">Pirms transportlīdzekļa nodošanas veicam drošības pārbaudes un bremžu stenda testus.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="kravas-cta" id="kravas-cta">
+                <div class="container">
+                    <h2 class="fade" data-i18n="kravas.cta.title">Samaziniet tehnikas dīkstāvi</h2>
+                    <p class="fade" data-i18n="kravas.cta.desc">Sazinieties ar mūsu servisa meistaru, lai vienotos par steidzamu diagnostiku vai plānoto apkopi.</p>
+                    <a href="#" class="btn btn--primary fade" style="background: var(--color-accent); color: #000;" onclick="showPage('kontakti')" data-i18n="kravas.cta.btn">Pieteikt remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-hidraulikas-remonts">
+            <section class="hidraulikas-hero" id="hidraulikas-hero">
+                <div class="hidraulikas-hero__bg">
+                    <img src="/resources/1x1p70-knSLM8l5St3UAzLl_dGOi.avif" srcset="/resources/1x1p70-knSLM8l5St3UAzLl_002_dGOi.avif 360w, /resources/1x1p70-knSLM8l5St3UAzLl_004_dGOi.avif 720w, /resources/1x1p70-knSLM8l5St3UAzLl_003_dGOi.avif 945w, /resources/1x1p70-knSLM8l5St3UAzLl_005_dGOi.avif 1080w, /resources/1x1p70-knSLM8l5St3UAzLl_005_dGOi.avif 1440w, /resources/1x1p70-knSLM8l5St3UAzLl_dGOi.avif 1920w" sizes="100vw" alt="Hydraulic system background" loading="lazy" />
+                    <div class="hidraulikas-hero__overlay"></div>
+                </div>
+                <div class="container">
+                    <p class="hidraulikas-hero__subtitle fade" data-i18n="hidraulikas.hero.subtitle">AK9 INDUSTRIĀLAIS SERVISS</p>
+                    <h1 class="hidraulikas-hero__title fade" data-i18n="hidraulikas.hero.title">Augstas precizitātes <span class="highlight" data-i18n="hidraulikas.hero.title.highlight">hidraulikas</span> remonts</h1>
+                    <p class="hidraulikas-hero__desc fade" data-i18n="hidraulikas.hero.desc">Profesionāla hidraulisko sistēmu diagnostika, cilindru restaurācija un mezglu testi ekstremālai slodzei. Novēršam dīkstāvi ātri un garantējam mezglu ilgmūžību.</p>
+                    <div class="hidraulikas-hero__buttons fade">
+                        <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="hidraulikas.hero.btn1">Pieteikt remontu</a>
+                        <a href="#" class="btn btn--secondary" style="background: #753b16;" onclick="showPage('kontakti')" data-i18n="hidraulikas.hero.btn2">Sazināties WhatsApp</a>
+                    </div>
+                </div>
+            </section>
+            <section class="hidraulikas-diagnostics section" id="hidraulikas-diagnostics">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="hidraulikas-diagnostics__content fade">
+                            <span class="section__subtitle" style="color: var(--color-accent);" data-i18n="hidraulikas.diag.subtitle">RŪPĪGA DIAGNOSTIKA</span>
+                            <h2 data-i18n="hidraulikas.diag.title">Spiediena testi un precīza defektācija</h2>
+                            <p data-i18n="hidraulikas.diag.p1">Lai novērstu dīkstāvi, diagnostiku veicam ar specializētām mērierīcēm. Mēs mēram spiediena kritumu, plūsmu un temperatūru tieši sistēmā, identificējot pat slēptus sūkņu un vārstu bojājumus.</p>
+                            <p data-i18n="hidraulikas.diag.p2">Mūsu mērķis ir atrast patieso bojājuma cēloni, nevis vienkārši nomainīt detaļas. Pēc pārbaudes saņemsiet precīzu mezglu stāvokļa izvērtējumu un saskaņotu remonta tāmi.</p>
+                        </div>
+                        <div class="hidraulikas-diagnostics__image fade">
+                            <img src="/resources/ypaa19-Y4DPYhGoLgZ6Fed3_dGOi.avif" srcset="/resources/ypaa19-Y4DPYhGoLgZ6Fed3_003_dGOi.avif 328w, /resources/ypaa19-Y4DPYhGoLgZ6Fed3_dGOi.avif 656w, /resources/ypaa19-Y4DPYhGoLgZ6Fed3_005_dGOi.avif 861w, /resources/ypaa19-Y4DPYhGoLgZ6Fed3_007_dGOi.avif 984w, /resources/ypaa19-Y4DPYhGoLgZ6Fed3_dGOi.avif 612w, /resources/ypaa19-Y4DPYhGoLgZ6Fed3_006_dGOi.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Macro close-up of a hydraulic pressure gauge showing high readings, glowing orange needle, cool blue industrial background, sharp focus, 35mm" loading="lazy" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="hidraulikas-cylinder section" id="hidraulikas-cylinder">
+                <div class="container">
+                    <span class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="hidraulikas.cyl.subtitle">REMONTA SPEKTRS</span>
+                    <h2 class="section__title fade" data-i18n="hidraulikas.cyl.title">Profesionāla cilindru un mezglu restaurācija</h2>
+                    <p class="section__desc fade" data-i18n="hidraulikas.cyl.desc">Nodrošinām pilnu hidraulisko sistēmu atjaunošanas ciklu, izmantojot augstākās kvalitātes komponentus un materiālus.</p>
+                    <div class="grid-3">
+                        <div class="cylinder-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h3 data-i18n="hidraulikas.cyl.card1.title">Cilindru restaurācija</h3>
+                            <p data-i18n="hidraulikas.cyl.card1.desc">Veicam virzuļu, blīvslēgu un čaulu pilnu nomaiņu vai slīpēšanu, pilnībā atjaunojot rūpnīcas parametrus.</p>
+                        </div>
+                        <div class="cylinder-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" /></svg></div>
+                            <h3 data-i18n="hidraulikas.cyl.card2.title">Šļūteņu operatīva nomaiņa</h3>
+                            <p data-i18n="hidraulikas.cyl.card2.desc">Izgatavojam un mainām augstspiediena šļūtenes un savienojumus uz vietas, izmantojot īpaši izturīgus materiālus.</p>
+                        </div>
+                        <div class="cylinder-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" /></svg></div>
+                            <h3 data-i18n="hidraulikas.cyl.card3.title">Slodzes testi un pārbaude</h3>
+                            <p data-i18n="hidraulikas.cyl.card3.desc">Katrs atjaunotais mezgls tiek pārbaudīts uz hidrauliskā stenda zem maksimālās darba slodzes un spiediena.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="hidraulikas-cta" id="hidraulikas-cta">
+                <div class="container">
+                    <h2 class="fade" data-i18n="hidraulikas.cta.title">Novērsiet tehnikas dīkstāvi jau šodien</h2>
+                    <p class="fade" data-i18n="hidraulikas.cta.desc">Piesakiet hidrauliskās sistēmas diagnostiku vai remontu. Mūsu inženieri nodrošinās ātru mezglu atjaunošanu un garantētu izturību.</p>
+                    <a href="#" class="btn btn--primary fade" style="background: #1e3a8a; color: #fff;" onclick="showPage('kontakti')" data-i18n="hidraulikas.cta.btn">Pieteikt hidraulikas remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-manipulatoru-remonts">
+            <section class="manipulatoru-hero" id="manipulatoru-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="manipulatoru-hero__image fade">
+                            <img src="/resources/iuqxt6-BiaUgbpGUQKhSx2E_Ee36.avif" srcset="/resources/iuqxt6-BiaUgbpGUQKhSx2E_003_Ee36.avif 328w, /resources/iuqxt6-BiaUgbpGUQKhSx2E_Ee36.avif 656w, /resources/iuqxt6-BiaUgbpGUQKhSx2E_007_Ee36.avif 861w, /resources/iuqxt6-BiaUgbpGUQKhSx2E_009_Ee36.avif 984w, /resources/iuqxt6-BiaUgbpGUQKhSx2E_Ee36.avif 612w, /resources/iuqxt6-BiaUgbpGUQKhSx2E_008_Ee36.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Close-up of a heavy hydraulic manipulator cylinder arm on a timber truck, dramatic industrial workshop lighting with safety orange accents, high contrast, 35mm" loading="eager" />
+                        </div>
+                        <div class="manipulatoru-hero__content fade">
+                            <span class="manipulatoru-hero__subtitle" data-i18n="manipulatoru.hero.subtitle">Hidraulikas serviss</span>
+                            <h1 class="manipulatoru-hero__title" data-i18n="manipulatoru.hero.title">Profesionāls <span class="highlight" data-i18n="manipulatoru.hero.title.highlight">manipulatoru remonts</span></h1>
+                            <p class="manipulatoru-hero__desc" data-i18n="manipulatoru.hero.desc">Veicam hidromanipulatoru un meža tehnikas celtņu mezglu restaurāciju, elektronikas diagnostiku un pilnu hidraulikas spiediena testēšanu dīkstāves novēršanai.</p>
+                            <div class="manipulatoru-hero__buttons">
+                                <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="manipulatoru.hero.btn1">Sazināties ar servisu</a>
+                                <a href="#" class="btn btn--secondary" onclick="showPage('kontakti')" data-i18n="manipulatoru.hero.btn2">Pieteikt remontu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="manipulatoru-types section" id="manipulatoru-types">
+                <div class="container">
+                    <span class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="manipulatoru.types.subtitle">Tehnikas veidi</span>
+                    <h2 class="section__title fade" data-i18n="manipulatoru.types.title">Remontējam visu veidu manipulatorus</h2>
+                    <p class="section__desc fade" data-i18n="manipulatoru.types.desc">Mūsu specializētā darbnīca Rīgā ir pilnībā aprīkota ar moderniem stendiem dažādu zīmolu un sarežģītības pakāpju hidraulisko celtņu restaurācijai un regulārai apkopei.</p>
+                    <div class="grid-3">
+                        <div class="type-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h3 data-i18n="manipulatoru.types.card1.title">Kokvedēju manipulatori</h3>
+                            <p data-i18n="manipulatoru.types.card1.desc">Pilna hidraulisko sistēmu restaurācija un strēles metināšana smagos darba apstākļos strādājošai meža tehnikai, garantējot mezglu ilgmūžību un maksimālu izturību ikdienas darbā.</p>
+                        </div>
+                        <div class="type-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg></div>
+                            <h3 data-i18n="manipulatoru.types.card2.title">Būvniecības celtņi</h3>
+                            <p data-i18n="manipulatoru.types.card2.desc">Elektronisko vadības bloku diagnostika, drošības vārstu kalibrēšana un mehānisko mezglu bušu nomaiņa drošam un stabilam darbam augstas slodzes apstākļos.</p>
+                        </div>
+                        <div class="type-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" /></svg></div>
+                            <h3 data-i18n="manipulatoru.types.card3.title">Pašizgāzēju hidraulika</h3>
+                            <p data-i18n="manipulatoru.types.card3.desc">Sūkņu remonts, hidraulisko cilindru blīvslēgu maiņa un augstspiediena šļūteņu izgatavošana uz vietas ātrai tehnikas atgriešanai darba apritē bez liekiem zaudējumiem.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="manipulatoru-safety" id="manipulatoru-safety">
+                <div class="container">
+                    <p class="section__subtitle fade" style="color: #fff;" data-i18n="manipulatoru.safety.subtitle">Drošības standarti</p>
+                    <h2 class="fade" data-i18n="manipulatoru.safety.title">Sertificēti slodzes testi un drošība</h2>
+                    <p class="fade" data-i18n="manipulatoru.safety.desc">Katrs atjaunotais manipulators pirms nodošanas ekspluatācijā tiek pakļauts stingriem hidrauliskā spiediena un slodzes testiem. Mēs garantējam metināšanas šuvju izturību un elektronisko drošības sistēmu precīzu darbību reālos apstākļos.</p>
+                </div>
+            </section>
+            <section class="manipulatoru-cta" id="manipulatoru-cta">
+                <div class="container">
+                    <h3 class="fade" data-i18n="manipulatoru.cta.title">Novērsiet dīkstāvi laicīgi</h3>
+                    <p class="fade" data-i18n="manipulatoru.cta.desc">Sazinieties ar mūsu servisa inženieriem jau šodien, lai pieteiktu steidzamu diagnostiku vai plānotu hidrauliskās sistēmas apkopi dīkstāves risku pilnīgai novēršanai.</p>
+                    <a href="#" class="btn btn--primary fade" style="background: var(--color-accent); color: #000;" onclick="showPage('kontakti')" data-i18n="manipulatoru.cta.btn">Pieteikt remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-metinasanas-darbi">
+            <section class="metinasanas-hero" id="metinasanas-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="metinasanas-hero__image fade">
+                            <img src="/resources/tw01bn-f77k5DtJY5kNzlU8_UZVO.avif" srcset="/resources/tw01bn-f77k5DtJY5kNzlU8_007_UZVO.avif 328w, /resources/tw01bn-f77k5DtJY5kNzlU8_002_UZVO.avif 656w, /resources/tw01bn-f77k5DtJY5kNzlU8_009_UZVO.avif 861w, /resources/tw01bn-f77k5DtJY5kNzlU8_006_UZVO.avif 984w, /resources/tw01bn-f77k5DtJY5kNzlU8_002_UZVO.avif 612w, /resources/tw01bn-f77k5DtJY5kNzlU8_004_UZVO.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Portrait of a professional welder in a dark industrial workshop, welding sparks flying, safety orange glow, cool blue ambient light, high contrast, 35mm" loading="eager" />
+                        </div>
+                        <div class="metinasanas-hero__content fade">
+                            <span class="metinasanas-hero__subtitle" data-i18n="metinasanas.hero.subtitle">Metāla restaurācija</span>
+                            <h1 class="metinasanas-hero__title" data-i18n="metinasanas.hero.title">Profesionāli <span class="highlight" data-i18n="metinasanas.hero.title.highlight">metināšanas darbi</span> smagajai tehnikai</h1>
+                            <p class="metinasanas-hero__desc" data-i18n="metinasanas.hero.desc">Atjaunojam kravas auto rāmjus, virsbūves un hidrauliskos mezglus. Nodrošinām augstāko šuvju izturību un precīzu ģeometrijas atjaunošanu.</p>
+                            <div class="metinasanas-hero__buttons">
+                                <a href="#" class="btn btn--primary" onclick="showPage('kontakti')" data-i18n="metinasanas.hero.btn1">Sazināties ar metinātāju</a>
+                                <a href="#" class="btn btn--secondary" onclick="showPage('kontakti')" data-i18n="metinasanas.hero.btn2">Pieteikt remontu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="metinasanas-types section" id="metinasanas-types">
+                <div class="container">
+                    <p class="section__subtitle fade" style="color: var(--color-accent);" data-i18n="metinasanas.types.subtitle">Mūsu kompetence</p>
+                    <h2 class="section__title fade" data-i18n="metinasanas.types.title">Specializētie metināšanas pakalpojumi</h2>
+                    <p class="section__desc fade" data-i18n="metinasanas.types.desc">Pielietojam specifiskas tehnoloģijas un augstvērtīgus materiālus, lai nodrošinātu maksimālu konstrukciju izturību ekstremālas slodzes apstākļos.</p>
+                    <div class="grid-3">
+                        <div class="weld-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><polygon points="12,2 2,7 12,12 22,7" /><polyline points="2,17 12,22 22,17" /><polyline points="2,12 12,17 22,12" /></svg></div>
+                            <h4 data-i18n="metinasanas.types.card1.title">Alumīnija metināšana</h4>
+                            <p data-i18n="metinasanas.types.card1.desc">TIG un MIG metināšana alumīnija tvertnēm, bortiem un speciālajām detaļām ar pilnu hermētiskuma kontroli.</p>
+                        </div>
+                        <div class="weld-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></div>
+                            <h4 data-i18n="metinasanas.types.card2.title">Rāmju remonts</h4>
+                            <p data-i18n="metinasanas.types.card2.desc">Kravas automašīnu un piekabju nesošo rāmju plaisu metināšana, stiprināšana un ģeometrijas atjaunošana.</p>
+                        </div>
+                        <div class="weld-card fade">
+                            <div class="card-icon"><svg viewBox="0 0 48 48"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></div>
+                            <h4 data-i18n="metinasanas.types.card3.title">Tērauda konstrukcijas</h4>
+                            <p data-i18n="metinasanas.types.card3.desc">Nodilušo kausu, manipulatoru un citu smagās tehnikas aktīvo mezglu pastiprināšana ar nodilumizturīgiem materiāliem.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="metinasanas-durability section" id="metinasanas-durability">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="metinasanas-durability__content fade">
+                            <span class="section__subtitle" style="color: var(--color-accent);" data-i18n="metinasanas.durability.subtitle">Drošības standarti</span>
+                            <h2 data-i18n="metinasanas.durability.title">Garantēta šuvju izturība</h2>
+                            <p data-i18n="metinasanas.durability.p1">Katrs rāmja vai nesošās konstrukcijas remonts tiek pakļauts stingrai kvalitātes kontrolei. Mēs veicam šuvju ultraskaņas pārbaudes un slodzes testus, lai garantētu drošu ekspluatāciju pat maksimālas slodzes apstākļos.</p>
+                            <p data-i18n="metinasanas.durability.p2">Mūsu sertificētie metinātāji strādā ar profesionālām iekārtām, nodrošinot metāla struktūras viendabīgumu un novēršot atkārtotu plaisu veidošanos vājajās vietās.</p>
+                        </div>
+                        <div class="metinasanas-durability__image fade">
+                            <img src="/resources/wrajgn-Ku09uMJrBJUVR3cI_UZVO.avif" srcset="/resources/wrajgn-Ku09uMJrBJUVR3cI_002_UZVO.avif 328w, /resources/wrajgn-Ku09uMJrBJUVR3cI_UZVO.avif 656w, /resources/wrajgn-Ku09uMJrBJUVR3cI_005_UZVO.avif 861w, /resources/wrajgn-Ku09uMJrBJUVR3cI_007_UZVO.avif 984w, /resources/wrajgn-Ku09uMJrBJUVR3cI_UZVO.avif 612w, /resources/wrajgn-Ku09uMJrBJUVR3cI_004_UZVO.avif 1224w" sizes="(min-width: 920px) 612px, 328px" alt="Close-up macro of a perfect TIG weld seam on heavy steel, glowing warm metal cooling down, dark industrial background, high contrast, sharp details" loading="lazy" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="metinasanas-cta" id="metinasanas-cta">
+                <div class="container">
+                    <h2 class="fade" data-i18n="metinasanas.cta.title">Novērsiet tehnikas dīkstāvi laicīgi</h2>
+                    <p class="fade" data-i18n="metinasanas.cta.desc">Sazinieties ar mūsu speciālistiem, lai saskaņotu bojājumu diagnostiku un pieteiktu nepieciešamos metināšanas darbus mūsu servisā.</p>
+                    <a href="#" class="btn btn--primary fade" style="background: #1e3a8a; color: #fff;" onclick="showPage('kontakti')" data-i18n="metinasanas.cta.btn">Pieteikt remontu</a>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" id="page-kontakti">
+            <section class="kontakti-hero" id="kontakti-hero">
+                <div class="container">
+                    <div class="grid-2">
+                        <div class="kontakti-hero__content fade">
+                            <p class="kontakti-hero__subtitle" data-i18n="kontakti.hero.subtitle">/ AK9 SERVISA CENTRS</p>
+                            <h1 class="kontakti-hero__title" data-i18n="kontakti.hero.title"><span class="highlight" data-i18n="kontakti.hero.title.highlight">Operatīvs</span> smagās tehnikas remonts</h1>
+                            <p class="kontakti-hero__desc" data-i18n="kontakti.hero.desc">Sazinieties ar mūsu inženieriem, lai pieteiktu steidzamu diagnostiku, hidraulikas mezglu restaurāciju vai dzinēja kapitālo remontu. Mēs nodrošinām precīzu problēmu noteikšanu un garantējam minimālu dīkstāvi jūsu biznesam.</p>
+                            <div class="kontakti-hero__buttons">
+                                <button id="callNowBtn" class="btn-call" data-i18n="kontakti.hero.btn1">Zvanīt tūlīt</button>
+                                <a href="https://wa.me/+37127105436" target="_blank" class="btn-whatsapp" data-i18n="kontakti.hero.btn2">Sazināties WhatsApp</a>
+                            </div>
+                        </div>
+                        <div class="kontakti-hero__image fade">
+                            <img src="/resources/kq1z50-hyBueXgZvFxvg0vu_cExL.avif" srcset="/resources/kq1z50-hyBueXgZvFxvg0vu_005_cExL.avif 328w, /resources/kq1z50-hyBueXgZvFxvg0vu_cExL.avif 656w, /resources/kq1z50-hyBueXgZvFxvg0vu_002_cExL.avif 861w, /resources/kq1z50-hyBueXgZvFxvg0vu_002_cExL.avif 984w, /resources/kq1z50-hyBueXgZvFxvg0vu_cExL.avif 611w, /resources/kq1z50-hyBueXgZvFxvg0vu_003_cExL.avif 1222w" sizes="(min-width: 920px) 611px, 328px" alt="Dramatic industrial workshop with a heavy-duty truck chassis on a lift, cool blue ambient light contrasted with warm orange sparks from a welding machine in the background, 35mm photography" loading="eager" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contacts-section">
+                <div class="container">
+                    <div class="contacts-grid">
+                        <div class="contacts-text fade">
+                            <span class="subtitle" data-i18n="kontakti.info.subtitle">MŪSU ADRESE</span>
+                            <h2 class="main-title" data-i18n="kontakti.info.title">Plaša teritorija<br />ritošajai daļai</h2>
+                            <p class="description" data-i18n="kontakti.info.desc">AK9 servisa centrs atrodas stratēģiski izdevīgā vietā ar plašu teritoriju. Tā ir pilnībā pielāgota smagā transporta, puspiekabju un speciālās tehnikas brīvai iebraukšanai, manevrēšanai un drošai novietošanai.</p>
+                        </div>
+                        <div class="map-container fade">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d544.7697953571746!2d24.204319665349463!3d56.89603020326803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46eed2411af6999d%3A0xc7ffc9fb959fa721!2zTWF6anVtcHJhdmFzIGllbGEgMjIsIExhdGdhbGVzIHByaWVrxaFwaWxzxJN0YSwgUsSrZ2EsIExWLTEwNjMsINCb0LDRgtCy0ZbRjw!5e0!3m2!1suk!2sua!4v1783714718130!5m2!1suk!2sua" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid fade">
+                        <div class="stat-item">
+                            <span class="stat-number" data-i18n="kontakti.info.stat1.val">15 min</span>
+                            <span class="stat-label" data-i18n="kontakti.info.stat1.label">reakcijas laiks pieteikumiem</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-i18n="kontakti.info.stat2.val">24/7</span>
+                            <span class="stat-label" data-i18n="kontakti.info.stat2.label">apsargāta teritorija tehnikai</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-i18n="kontakti.info.stat3.val">100%</span>
+                            <span class="stat-label" data-i18n="kontakti.info.stat3.label">Latvijas kapitāls un kvalitāte</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand fade">
+                    <div class="brand-line"></div>
+                    <h2 class="brand-logo" data-i18n="footer.brand">AK9</h2>
+                    <p class="brand-desc" data-i18n="footer.brand.desc">Smagās tehnikas un hidraulikas servisa centrs</p>
+                </div>
+
+                <div class="fade">
+                    <h3 class="footer-heading" data-i18n="footer.sections">SADAĻAS</h3>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('home')" data-i18n="nav.home">Sākums</a></li>
+                        <li><a onclick="showPage('about')" data-i18n="nav.about">Par mums</a></li>
+                        <li><a onclick="showPage('pakalpojumi')" data-i18n="nav.services">Pakalpojumi</a></li>
+                        <li><a onclick="showPage('kontakti')" data-i18n="nav.contacts">Kontakti</a></li>
+                    </ul>
+                </div>
+
+                <div class="fade">
+                    <h3 class="footer-heading" data-i18n="footer.contacts.title">SAZIŅAI</h3>
+                    <ul class="footer-info">
+                        <li data-i18n="footer.contacts.phone">Tālrunis: +371 20000000</li>
+                        <li data-i18n="footer.contacts.email">E-pasts: info@ak9.lv</li>
+                        <li data-i18n="footer.contacts.address">Rīga, Latvija</li>
+                        <li data-i18n="footer.contacts.hours">Darba laiks: P.-Piektd. 8:00 - 17:00</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast-notification">
+        <span class="toast-icon">✓</span>
+        <span data-i18n="toast.message">Номер телефону скопійовано в буфер!</span>
+    </div>
+
+    <script>
+        const PHONE_NUMBER = "+371 27 105 436";
+        const callNowBtn = document.getElementById('callNowBtn');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        if (callNowBtn) {
+            callNowBtn.addEventListener('click', function () {
+                navigator.clipboard.writeText(PHONE_NUMBER).then(() => {
+                    clearTimeout(toastTimeout);
+                    toast.classList.add('active');
+                    toastTimeout = setTimeout(() => {
+                        toast.classList.remove('active');
+                    }, 3000);
+                }).catch(err => {
+                    console.error('Помилка копіювання: ', err);
+                });
+            });
+        }
+
+        const translations = {
+            'nav.home': { lv: 'Sākums', en: 'Home', ru: 'Главная' },
+            'nav.about': { lv: 'Par mums', en: 'About', ru: 'О нас' },
+            'nav.services': { lv: 'Pakalpojumi', en: 'Services', ru: 'Услуги' },
+            'nav.contacts': { lv: 'Kontakti', en: 'Contacts', ru: 'Контакты' },
+            'nav.language': { lv: 'Valoda', en: 'Language', ru: 'Язык' },
+            'nav.service1': { lv: 'Kravas auto remonts', en: 'Truck repair', ru: 'Ремонт грузовиков' },
+            'nav.service2': { lv: 'Hidraulikas remonts', en: 'Hydraulic repair', ru: 'Ремонт гидравлики' },
+            'nav.service3': { lv: 'Manipulatoru remonts', en: 'Manipulator repair', ru: 'Ремонт манипуляторов' },
+            'nav.service4': { lv: 'Metināšanas darbi', en: 'Welding', ru: 'Сварочные работы' },
+
+            'hero.subtitle': { lv: 'AK9 SERVISA CENTRS', en: 'AK9 SERVICE CENTER', ru: 'СЕРВИСНЫЙ ЦЕНТР AK9' },
+            'hero.title': { lv: 'Profesionāls kravas tehnikas remonts', en: 'Professional truck repair', ru: 'Профессиональный ремонт грузовой техники' },
+            'hero.title.highlight': { lv: 'kravas tehnikas', en: 'truck', ru: 'грузовой техники' },
+            'hero.desc': {
+                lv: 'Veicam precīzu diagnostiku, mezglu restaurāciju un tehnisko apkopi smagajai transporta tehnikai. Novēršam bojājumus ātri, samazinot dīkstāves laiku līdz minimumam.',
+                en: 'We perform precise diagnostics, component restoration and maintenance for heavy vehicles. We eliminate breakdowns quickly, minimizing downtime.',
+                ru: 'Проводим точную диагностику, восстановление узлов и техническое обслуживание тяжелой техники. Быстро устраняем поломки, сводя простой к минимуму.'
+            },
+            'hero.btn1': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+            'hero.btn2': { lv: 'Mūsu pakalpojumi', en: 'Our services', ru: 'Наши услуги' },
+
+            'services.subtitle': { lv: 'MŪSU KOMPETENCE', en: 'OUR COMPETENCE', ru: 'НАША КОМПЕТЕНЦИЯ' },
+            'services.title': { lv: 'Specializētie remonta pakalpojumi', en: 'Specialized repair services', ru: 'Специализированные ремонтные услуги' },
+            'services.desc': {
+                lv: 'Nodrošinām pilna cikla tehnisko atbalstu transporta un loģistikas uzņēmumiem. Katrs mezgls tiek pārbaudīts slodzes testos, garantējot ilgstošu ekspluatācijas drošību.',
+                en: 'We provide full-cycle technical support for transport and logistics companies. Each component is tested under load, guaranteeing long-term operational safety.',
+                ru: 'Обеспечиваем полный цикл технической поддержки для транспортных и логистических компаний. Каждый узел проверяется под нагрузкой, гарантируя долгосрочную безопасность эксплуатации.'
+            },
+            'services.card1.title': { lv: 'Kravas auto remonts', en: 'Truck repair', ru: 'Ремонт грузовиков' },
+            'services.card1.desc': {
+                lv: 'Ritošās daļas, bremžu sistēmu un dzinēju remonts smagajam transportam.',
+                en: 'Repair of running gear, brake systems and engines for heavy vehicles.',
+                ru: 'Ремонт ходовой части, тормозных систем и двигателей для тяжелого транспорта.'
+            },
+            'services.card2.title': { lv: 'Hidraulikas serviss', en: 'Hydraulic service', ru: 'Гидравлический сервис' },
+            'services.card2.desc': {
+                lv: 'Sistēmu diagnostika, cilindru restaurācija un šļūteņu nomaiņa.',
+                en: 'System diagnostics, cylinder restoration and hose replacement.', ru: 'Диагностика систем, восстановление цилиндров и замена шлангов.'
+            },
+            'services.card3.title': { lv: 'Manipulatoru remonts', en: 'Manipulator repair', ru: 'Ремонт манипуляторов' },
+            'services.card3.desc': {
+                lv: 'Hidromanipulatoru un celtņu mehānisko un elektronisko mezglu remonts.',
+                en: 'Repair of mechanical and electronic components of hydraulic manipulators and cranes.',
+                ru: 'Ремонт механических и электронных узлов гидроманипуляторов и кранов.'
+            },
+            'services.card4.title': { lv: 'Metināšanas darbi', en: 'Welding', ru: 'Сварочные работы' },
+            'services.card4.desc': {
+                lv: 'Augstas izturības alumīnija un tērauda metināšana kravas auto rāmjiem.',
+                en: 'High-strength aluminum and steel welding for truck frames.', ru: 'Высокопрочная сварка алюминия и стали для рам грузовиков.'
+            },
+
+            'whyus.subtitle': { lv: 'KĀPĒC AK9', en: 'WHY AK9', ru: 'ПОЧЕМУ AK9' },
+            'whyus.title': {
+                lv: 'Tehniskā jauda un precizitāte', en: 'Technical power and precision',
+                ru: 'Техническая мощность и точность'
+            },
+            'whyus.p1': {
+                lv: 'AK9 apvieno augstākā līmeņa elektronisko diagnostiku ar smago mezglu mehānisko remontu. Mūsu speciālisti veic sarežģītu hidraulisko sistēmu restaurāciju un augstas izturības metināšanas darbus.',
+                en: 'AK9 combines high-level electronic diagnostics with mechanical repair of heavy components. Our specialists perform complex hydraulic system restoration and high-strength welding.',
+                ru: 'AK9 сочетает электронную диагностику высокого уровня с механическим ремонтом тяжелых узлов. Наши специалисты выполняют сложное восстановление гидравлических систем и высокопрочную сварку.'
+            },
+            'whyus.p2': {
+                lv: 'Katrs remonts tiek veikts, stingri ievērojot ražotāja tehniskos standartus, lai nodrošinātu maksimālu mezglu resursu un drošību smagos slodzes apstākļos Latvijas ceļos.',
+                en: 'Each repair is carried out in strict compliance with the manufacturer\'s technical standards to ensure maximum component life and safety under heavy load conditions on Latvian roads.',
+                ru: 'Каждый ремонт выполняется в строгом соответствии с техническими стандартами производителя, чтобы обеспечить максимальный ресурс узлов и безопасность в условиях тяжелых нагрузок на дорогах Латвии.'
+            },
+
+            'cta.title': {
+                lv: 'Samaziniet tehnikas dīkstāvi', en: 'Reduce equipment downtime',
+                ru: 'Сократите простой техники'
+            },
+            'cta.desc': {
+                lv: 'Sazinieties ar mūsu servisa inženieriem, lai saskaņotu diagnostikas laiku. Palīdzēsim novērst problēmas pirms tās aptur jūsu flotes darbu.',
+                en: 'Contact our service engineers to schedule diagnostics. We will help prevent problems before they stop your fleet.',
+                ru: 'Свяжитесь с нашими сервисными инженерами, чтобы согласовать время диагностики. Мы поможем предотвратить проблемы до того, как они остановят ваш парк.'
+            },
+            'cta.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'about.hero.subtitle': { lv: 'Tehniskā autoritāte', en: 'Technical authority', ru: 'Технический авторитет' },
+            'about.hero.title': {
+                lv: 'Precīzs smagās tehnikas remonts', en: 'Precise heavy equipment repair',
+                ru: 'Точный ремонт тяжелой техники'
+            },
+            'about.hero.title.highlight': { lv: 'smagās tehnikas', en: 'heavy equipment', ru: 'тяжелой техники' },
+            'about.hero.desc': {
+                lv: 'AK9 nodrošina industriāla līmeņa diagnostiku, hidraulikas restaurāciju un ritošās daļas kapitālo remontu. Mēs novēršam dīkstāvi, atjaunojot mezglus ar garantētu izturību un precizitāti.',
+                en: 'AK9 provides industrial-level diagnostics, hydraulic restoration and running gear overhaul. We eliminate downtime by restoring components with guaranteed durability and precision.',
+                ru: 'AK9 обеспечивает диагностику промышленного уровня, восстановление гидравлики и капитальный ремонт ходовой части. Мы устраняем простои, восстанавливая узлы с гарантированной прочностью и точностью.'
+            },
+            'about.hero.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'about.competence.subtitle': {
+                lv: 'Inženieru kompetence', en: 'Engineering competence',
+                ru: 'Компетенция инженеров'
+            },
+            'about.competence.title': {
+                lv: 'Sarežģītu mezglu restaurācija', en: 'Complex component restoration',
+                ru: 'Восстановление сложных узлов'
+            },
+            'about.competence.p1': {
+                lv: 'Mūsu komandu veido pieredzējuši hidraulikas inženieri un smagās tehnikas mehāniķi ar gadu desmitos uzkrātu praksi. Katrs speciālists pārzina specifiskus mezglus, nodrošinot augstāko precizitāti dzinēju, transmisiju un hidromanipulatoru atjaunošanā.',
+                en: 'Our team consists of experienced hydraulic engineers and heavy equipment mechanics with decades of practice. Each specialist knows specific components, ensuring the highest precision in restoring engines, transmissions and hydraulic manipulators.',
+                ru: 'Наша команда состоит из опытных инженеров-гидравликов и механиков тяжелой техники с десятилетиями практики. Каждый специалист знает специфические узлы, обеспечивая высочайшую точность при восстановлении двигателей, трансмиссий и гидроманипуляторов.'
+            },
+            'about.competence.p2': {
+                lv: 'Mēs veicam pilna cikla remontu – no elektroniskās diagnostikas līdz pat sarežģītiem metināšanas darbiem, garantējot drošu tehnikas darbību slodzes apstākļos.',
+                en: 'We carry out full-cycle repairs – from electronic diagnostics to complex welding work, guaranteeing safe equipment operation under load.',
+                ru: 'Мы выполняем ремонт полного цикла – от электронной диагностики до сложных сварочных работ, гарантируя безопасную работу техники под нагрузкой.'
+            },
+
+            'about.infra.subtitle': {
+                lv: 'Tehniskais nodrošinājums', en: 'Technical facilities',
+                ru: 'Техническое оснащение'
+            },
+            'about.infra.title': {
+                lv: 'Industriāla jauda un precizitāte', en: 'Industrial power and precision',
+                ru: 'Индустриальная мощность и точность'
+            },
+            'about.infra.desc': {
+                lv: 'Mūsu servisa centrs ir aprīkots ar modernākajām diagnostikas iekārtām un specializētiem stendiem hidraulisko sistēmu slodzes testiem, nodrošinot pilnīgu mezglu pārbaudi pirms nodošanas ekspluatācijā.',
+                en: 'Our service center is equipped with the latest diagnostic equipment and specialized stands for hydraulic system load testing, ensuring complete component inspection before commissioning.',
+                ru: 'Наш сервисный центр оснащен новейшим диагностическим оборудованием и специализированными стендами для испытаний гидравлических систем под нагрузкой, обеспечивая полную проверку узлов перед вводом в эксплуатацию.'
+            },
+            'about.infra.card1.title': {
+                lv: 'Diagnostikas stendi', en: 'Diagnostic stands',
+                ru: 'Диагностические стенды'
+            },
+            'about.infra.card1.desc': {
+                lv: 'Sistēmu pārbaude reāllaikā, fiksējot spiediena un darbības novirzes pirmajā stundā.',
+                en: 'Real-time system inspection, recording pressure and performance deviations within the first hour.',
+                ru: 'Проверка систем в реальном времени, фиксация отклонений давления и работы в течение первого часа.'
+            },
+            'about.infra.card2.title': { lv: 'Slodzes testi', en: 'Load tests', ru: 'Испытания под нагрузкой' },
+            'about.infra.card2.desc': {
+                lv: 'Restaurēto hidraulisko cilindru un sūkņu pārbaude maksimālas slodzes apstākļos.',
+                en: 'Testing of restored hydraulic cylinders and pumps under maximum load conditions.',
+                ru: 'Испытание восстановленных гидроцилиндров и насосов в условиях максимальной нагрузки.'
+            },
+            'about.infra.card3.title': { lv: 'Metināšanas cehs', en: 'Welding shop', ru: 'Сварочный цех' },
+            'about.infra.card3.desc': {
+                lv: 'Sertificēti alumīnija un tērauda metināšanas darbi rāmju un virsbūvju stiprināšanai.',
+                en: 'Certified aluminum and steel welding for strengthening frames and bodies.',
+                ru: 'Сертифицированные сварочные работы по алюминию и стали для укрепления рам и кузовов.'
+            },
+
+            'about.cta.title': {
+                lv: 'Samaziniet tehnikas dīkstāvi', en: 'Reduce equipment downtime',
+                ru: 'Сократите простой техники'
+            },
+            'about.cta.desc': {
+                lv: 'Sazinieties ar mūsu servisa inženieriem jau šodien, lai saskaņotu diagnostikas laiku vai saņemtu operatīvu tehnisko konsultāciju par nepieciešamajiem remontdarbiem.',
+                en: 'Contact our service engineers today to schedule diagnostics or receive prompt technical advice on necessary repairs.',
+                ru: 'Свяжитесь с нашими сервисными инженерами сегодня, чтобы согласовать время диагностики или получить оперативную техническую консультацию по необходимым ремонтным работам.'
+            },
+            'about.cta.btn': { lv: 'Sazināties ar mums', en: 'Contact us', ru: 'Связаться с нами' },
+
+            'pakalpojumi.hero.subtitle': {
+                lv: 'AK9 SERVISA CENTRS', en: 'AK9 SERVICE CENTER',
+                ru: 'СЕРВИСНЫЙ ЦЕНТР AK9'
+            },
+            'pakalpojumi.hero.title': {
+                lv: 'Smagās tehnikas un hidraulikas remonts',
+                en: 'Heavy equipment and hydraulic repair', ru: 'Ремонт тяжелой техники и гидравлики'
+            },
+            'pakalpojumi.hero.title.highlight': { lv: 'hidraulikas', en: 'hydraulic', ru: 'гидравлики' },
+            'pakalpojumi.hero.desc': {
+                lv: 'Profesionāls kravas automašīnu, manipulatoru un hidraulisko sistēmu serviss. Nodrošinām precīzu diagnostiku un mezglu restaurāciju, samazinot dīkstāves laiku līdz minimumam.',
+                en: 'Professional service for trucks, manipulators and hydraulic systems. We provide accurate diagnostics and component restoration, minimizing downtime.',
+                ru: 'Профессиональный сервис грузовиков, манипуляторов и гидравлических систем. Обеспечиваем точную диагностику и восстановление узлов, сводя простой к минимуму.'
+            },
+            'pakalpojumi.hero.btn1': {
+                lv: 'Pieteikt diagnostiku', en: 'Request diagnostics',
+                ru: 'Заказать диагностику'
+            },
+            'pakalpojumi.hero.btn2': { lv: 'Sazināties', en: 'Contact', ru: 'Связаться' },
+            'pakalpojumi.hero.stat1.val': { lv: '100%', en: '100%', ru: '100%' },
+            'pakalpojumi.hero.stat1.label': {
+                lv: 'Garantēta precizitāte', en: 'Guaranteed precision',
+                ru: 'Гарантированная точность'
+            },
+            'pakalpojumi.hero.stat2.val': { lv: '< 24h', en: '< 24h', ru: '< 24ч' },
+            'pakalpojumi.hero.stat2.label': {
+                lv: 'Ekspresdiagnostika', en: 'Express diagnostics',
+                ru: 'Экспресс-диагностика'
+            },
+
+            'pakalpojumi.services.subtitle': {
+                lv: 'MŪSU KOMPETENCE', en: 'OUR COMPETENCE',
+                ru: 'НАША КОМПЕТЕНЦИЯ'
+            },
+            'pakalpojumi.services.title': {
+                lv: 'Specializētie remonta pakalpojumi',
+                en: 'Specialized repair services', ru: 'Специализированные ремонтные услуги'
+            },
+            'pakalpojumi.services.desc': {
+                lv: 'Katrs mezgls tiek remontēts, izmantojot profesionālas iekārtas un augstākās izturības materiālus. Mēs garantējam darbu precizitāti un ilgmūžību.',
+                en: 'Each component is repaired using professional equipment and high-strength materials. We guarantee precision and durability.',
+                ru: 'Каждый узел ремонтируется с использованием профессионального оборудования и высокопрочных материалов. Мы гарантируем точность и долговечность.'
+            },
+            'pakalpojumi.services.card1.title': {
+                lv: 'Kravas auto remonts', en: 'Truck repair',
+                ru: 'Ремонт грузовиков'
+            },
+            'pakalpojumi.services.card1.desc': {
+                lv: 'Pilna ritošās daļas un bremžu sistēmu sakārtošana. Veicam dzinēju un transmisiju kapitālo remontu, nodrošinot maksimālu dzinējspēku un gaitas drošību.',
+                en: 'Full running gear and brake system overhaul. We carry out engine and transmission overhauls, ensuring maximum engine power and driving safety.',
+                ru: 'Полная настройка ходовой части и тормозных систем. Выполняем капитальный ремонт двигателей и трансмиссий, обеспечивая максимальную мощность и безопасность движения.'
+            },
+            'pakalpojumi.services.card1.btn': { lv: 'Uzzināt vairāk', en: 'Learn more', ru: 'Узнать больше' },
+            'pakalpojumi.services.card2.title': {
+                lv: 'Hidraulikas remonts', en: 'Hydraulic repair',
+                ru: 'Ремонт гидравлики'
+            },
+            'pakalpojumi.services.card2.desc': {
+                lv: 'Sistēmu diagnostika, hidraulisko cilindru restaurācija un augstspiediena šļūteņu operatīva nomaiņa. Atjaunojam darba spiedienu un novēršam jebkādas noplūdes.',
+                en: 'System diagnostics, hydraulic cylinder restoration and quick replacement of high-pressure hoses. We restore working pressure and eliminate any leaks.',
+                ru: 'Диагностика систем, восстановление гидроцилиндров и оперативная замена шлангов высокого давления. Восстанавливаем рабочее давление и устраняем любые утечки.'
+            },
+            'pakalpojumi.services.card2.btn': { lv: 'Uzzināt vairāk', en: 'Learn more', ru: 'Узнать больше' },
+            'pakalpojumi.services.card3.title': {
+                lv: 'Manipulatoru remonts', en: 'Manipulator repair',
+                ru: 'Ремонт манипуляторов'
+            },
+            'pakalpojumi.services.card3.desc': {
+                lv: 'Hidromanipulatoru un celtņu mehānisko mezglu atjaunošana. Veicam elektronikas diagnostiku un vadības sistēmu kalibrēšanu drošam darbam.',
+                en: 'Restoration of mechanical components of hydraulic manipulators and cranes. We perform electronics diagnostics and control system calibration for safe operation.',
+                ru: 'Восстановление механических узлов гидроманипуляторов и кранов. Проводим диагностику электроники и калибровку систем управления для безопасной работы.'
+            },
+            'pakalpojumi.services.card3.btn': { lv: 'Uzzināt vairāk', en: 'Learn more', ru: 'Узнать больше' },
+            'pakalpojumi.services.card4.title': { lv: 'Metināšanas darbi', en: 'Welding', ru: 'Сварочные работы' },
+            'pakalpojumi.services.card4.desc': {
+                lv: 'Profesionāla alumīnija un tērauda metināšana kravas auto virsbūvēm un rāmjiem. Atjaunojam nesošo konstrukciju izturību un sagatavojam tehniku slodzei.',
+                en: 'Professional aluminum and steel welding for truck bodies and frames. We restore the strength of load-bearing structures and prepare equipment for load.',
+                ru: 'Профессиональная сварка алюминия и стали для кузовов и рам грузовиков. Восстанавливаем прочность несущих конструкций и подготавливаем технику к нагрузкам.'
+            },
+            'pakalpojumi.services.card4.btn': { lv: 'Uzzināt vairāk', en: 'Learn more', ru: 'Узнать больше' },
+
+            'pakalpojumi.process.subtitle': { lv: 'DARBA GAITA', en: 'WORKFLOW', ru: 'ПОРЯДОК РАБОТ' },
+            'pakalpojumi.process.title': {
+                lv: 'Soli pa solim līdz gatavībai', en: 'Step by step to readiness',
+                ru: 'Шаг за шагом к готовности'
+            },
+            'pakalpojumi.process.step1.title': {
+                lv: 'Rūpīga diagnostika', en: 'Thorough diagnostics',
+                ru: 'Тщательная диагностика'
+            },
+            'pakalpojumi.process.step1.desc': {
+                lv: 'Lokalizējam bojājumus un pārbaudām spiedienu sistēmā, izmantojot modernas mērierīces.',
+                en: 'We localize faults and check system pressure using modern measuring instruments.',
+                ru: 'Локализуем неисправности и проверяем давление в системе с помощью современных измерительных приборов.'
+            },
+            'pakalpojumi.process.step2.title': {
+                lv: 'Tāmes saskaņošana', en: 'Cost estimate approval',
+                ru: 'Согласование сметы'
+            },
+            'pakalpojumi.process.step2.desc': {
+                lv: 'Sagatavojam precīzu darbu plānu un saskaņojam izmaksas pirms jebkādu remontdarbu uzsākšanas.',
+                en: 'We prepare a precise work plan and agree on costs before starting any repair work.',
+                ru: 'Готовим точный план работ и согласовываем стоимость до начала любых ремонтных работ.'
+            },
+            'pakalpojumi.process.step3.title': {
+                lv: 'Mezglu restaurācija', en: 'Component restoration',
+                ru: 'Восстановление узлов'
+            },
+            'pakalpojumi.process.step3.desc': {
+                lv: 'Veicam profesionālu detaļu atjaunošanu, metināšanu un hidraulisko komponentu montāžu.',
+                en: 'We carry out professional restoration of parts, welding and assembly of hydraulic components.',
+                ru: 'Выполняем профессиональное восстановление деталей, сварку и сборку гидравлических компонентов.'
+            },
+            'pakalpojumi.process.step4.title': {
+                lv: 'Slodzes testi', en: 'Load tests',
+                ru: 'Испытания под нагрузкой'
+            },
+            'pakalpojumi.process.step4.desc': {
+                lv: 'Pirms tehnikas nodošanas veicam spiediena un izturības pārbaudes reālos darba apstākļos.',
+                en: 'Before handing over the equipment, we perform pressure and strength tests in real working conditions.',
+                ru: 'Перед передачей техники проводим проверку давления и прочности в реальных рабочих условиях.'
+            },
+
+            'pakalpojumi.cta.title': {
+                lv: 'Samaziniet dīkstāves laiku', en: 'Reduce downtime',
+                ru: 'Сократите время простоя'
+            },
+            'pakalpojumi.cta.desc': {
+                lv: 'Sazinieties ar mūsu servisa inženieriem, lai vienotos par ekspresdiagnostiku vai plānotu apkopi. Mēs nodrošināsim tehnikas gatavību darbam.',
+                en: 'Contact our service engineers to arrange express diagnostics or scheduled maintenance. We will ensure equipment readiness for work.',
+                ru: 'Свяжитесь с нашими сервисными инженерами, чтобы договориться об экспресс-диагностике или плановом обслуживании. Мы обеспечим готовность техники к работе.'
+            },
+            'pakalpojumi.cta.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'kravas.hero.subtitle': {
+                lv: 'INDUSTRIĀLAIS SERVISS', en: 'INDUSTRIAL SERVICE',
+                ru: 'ИНДУСТРИАЛЬНЫЙ СЕРВИС'
+            },
+            'kravas.hero.title': {
+                lv: 'Kravas auto un ritošās daļas remonts', en: 'Truck and running gear repair',
+                ru: 'Ремонт грузовиков и ходовой части'
+            },
+            'kravas.hero.title.highlight': { lv: 'Kravas auto', en: 'Truck', ru: 'Грузовиков' },
+            'kravas.hero.desc': {
+                lv: 'Precīza diagnostika, mezglu restaurācija un regulāras apkopes smagajai tehnikai. Novēršam dīkstāves riskus un garantējam drošību uz ceļa.',
+                en: 'Precise diagnostics, component restoration and regular maintenance for heavy equipment. We eliminate downtime risks and guarantee road safety.',
+                ru: 'Точная диагностика, восстановление узлов и регулярное техническое обслуживание тяжелой техники. Устраняем риски простоев и гарантируем безопасность на дороге.'
+            },
+            'kravas.hero.btn1': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+            'kravas.hero.btn2': { lv: 'Sazināties', en: 'Contact', ru: 'Связаться' },
+
+            'kravas.tech.subtitle': {
+                lv: 'TEHNISKĀ KOMPETENCE', en: 'TECHNICAL COMPETENCE',
+                ru: 'ТЕХНИЧЕСКАЯ КОМПЕТЕНЦИЯ'
+            },
+            'kravas.tech.title': {
+                lv: 'Sistēmu mezglu atjaunošana', en: 'System component restoration',
+                ru: 'Восстановление узлов систем'
+            },
+            'kravas.tech.desc': {
+                lv: 'Mūsu inženieri un mehāniķi veic pilna cikla smagā transporta mezglu remontu, izmantojot specializētas diagnostikas iekārtas un sertificētas rezerves daļas.',
+                en: 'Our engineers and mechanics carry out full-cycle repair of heavy vehicle components using specialized diagnostic equipment and certified spare parts.',
+                ru: 'Наши инженеры и механики выполняют полный цикл ремонта узлов тяжелого транспорта с использованием специализированного диагностического оборудования и сертифицированных запасных частей.'
+            },
+            'kravas.tech.card1.title': {
+                lv: 'Ritošā daļa un bremzes', en: 'Running gear and brakes',
+                ru: 'Ходовая часть и тормоза'
+            },
+            'kravas.tech.card1.desc': {
+                lv: 'Bremžu suportu restaurācija, suportu vadīklu maiņa un ritošās daļas mezglu pilnīga diagnostika uz stenda.',
+                en: 'Brake caliper restoration, caliper guide replacement and complete diagnostics of running gear components on a stand.',
+                ru: 'Восстановление тормозных суппортов, замена направляющих суппортов и полная диагностика узлов ходовой части на стенде.'
+            },
+            'kravas.tech.card2.title': {
+                lv: 'Dzinēju kapitālais remonts', en: 'Engine overhaul',
+                ru: 'Капитальный ремонт двигателей'
+            },
+            'kravas.tech.card2.desc': {
+                lv: 'Dzinēja bloka slīpēšana, kloķvārpstas pārbaude un degvielas sistēmas sprauslu kalibrēšana maksimālai jaudai.',
+                en: 'Engine block grinding, crankshaft inspection and fuel system nozzle calibration for maximum power.',
+                ru: 'Шлифовка блока двигателя, проверка коленчатого вала и калибровка форсунок топливной системы для максимальной мощности.'
+            },
+            'kravas.tech.card3.title': {
+                lv: 'Transmisijas mezgli', en: 'Transmission components',
+                ru: 'Узлы трансмиссии'
+            },
+            'kravas.tech.card3.desc': {
+                lv: 'Manuālo un automātisko ātrumkārbu remonts, reduktoru regulēšana un jaunu zobratu mezglu montāža.',
+                en: 'Manual and automatic transmission repair, gearbox adjustment and assembly of new gear units.',
+                ru: 'Ремонт механических и автоматических коробок передач, регулировка редукторов и сборка новых зубчатых узлов.'
+            },
+
+            'kravas.process.subtitle': { lv: 'DARBA GAITA', en: 'WORKFLOW', ru: 'ПОРЯДОК РАБОТ' },
+            'kravas.process.title': {
+                lv: 'Remonta gaita soli pa solim', en: 'Repair process step by step',
+                ru: 'Процесс ремонта шаг за шагом'
+            },
+            'kravas.process.step1.title': {
+                lv: 'Datorizēta diagnostika', en: 'Computer diagnostics',
+                ru: 'Компьютерная диагностика'
+            },
+            'kravas.process.step1.desc': {
+                lv: 'Nolasām kļūdas un analizējam datus reāllaikā, lai precīzi noteiktu bojājumu.',
+                en: 'We read errors and analyze data in real time to accurately determine the fault.',
+                ru: 'Считываем ошибки и анализируем данные в реальном времени для точного определения неисправности.'
+            },
+            'kravas.process.step2.title': {
+                lv: 'Tāmes saskaņošana', en: 'Cost estimate approval',
+                ru: 'Согласование сметы'
+            },
+            'kravas.process.step2.desc': {
+                lv: 'Sagatavojam detalizētu nepieciešamo detaļu un darbu sarakstu pirms remonta uzsākšanas.',
+                en: 'We prepare a detailed list of required parts and work before starting the repair.',
+                ru: 'Готовим детальный список необходимых деталей и работ перед началом ремонта.'
+            },
+            'kravas.process.step3.title': {
+                lv: 'Mezglu restaurācija', en: 'Component restoration',
+                ru: 'Восстановление узлов'
+            },
+            'kravas.process.step3.desc': {
+                lv: 'Veicam profesionālu mehānisko daļu remontu, izmantojot specializētus instrumentus.',
+                en: 'We carry out professional repair of mechanical parts using specialized tools.',
+                ru: 'Выполняем профессиональный ремонт механических деталей с использованием специализированного инструмента.'
+            },
+            'kravas.process.step4.title': {
+                lv: 'Slodzes testi', en: 'Load tests',
+                ru: 'Испытания под нагрузкой'
+            },
+            'kravas.process.step4.desc': {
+                lv: 'Pirms transportlīdzekļa nodošanas veicam drošības pārbaudes un bremžu stenda testus.',
+                en: 'Before handing over the vehicle, we perform safety checks and brake stand tests.',
+                ru: 'Перед передачей транспортного средства проводим проверки безопасности и испытания тормозов на стенде.'
+            },
+
+            'kravas.cta.title': {
+                lv: 'Samaziniet tehnikas dīkstāvi', en: 'Reduce equipment downtime',
+                ru: 'Сократите простой техники'
+            },
+            'kravas.cta.desc': {
+                lv: 'Sazinieties ar mūsu servisa meistaru, lai vienotos par steidzamu diagnostiku vai plānoto apkopi.',
+                en: 'Contact our service master to arrange urgent diagnostics or scheduled maintenance.',
+                ru: 'Свяжитесь с нашим сервисным мастером, чтобы договориться о срочной диагностике или плановом обслуживании.'
+            },
+            'kravas.cta.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'hidraulikas.hero.subtitle': {
+                lv: 'AK9 INDUSTRIĀLAIS SERVISS', en: 'AK9 INDUSTRIAL SERVICE',
+                ru: 'ИНДУСТРИАЛЬНЫЙ СЕРВИС AK9'
+            },
+            'hidraulikas.hero.title': {
+                lv: 'Augstas precizitātes hidraulikas remonts',
+                en: 'High-precision hydraulic repair', ru: 'Высокоточный ремонт гидравлики'
+            },
+            'hidraulikas.hero.title.highlight': { lv: 'hidraulikas', en: 'hydraulic', ru: 'гидравлики' },
+            'hidraulikas.hero.desc': {
+                lv: 'Profesionāla hidraulisko sistēmu diagnostika, cilindru restaurācija un mezglu testi ekstremālai slodzei. Novēršam dīkstāvi ātri un garantējam mezglu ilgmūžību.',
+                en: 'Professional diagnostics of hydraulic systems, cylinder restoration and component testing for extreme loads. We eliminate downtime quickly and guarantee component longevity.',
+                ru: 'Профессиональная диагностика гидравлических систем, восстановление цилиндров и испытания узлов на экстремальные нагрузки. Быстро устраняем простои и гарантируем долговечность узлов.'
+            },
+            'hidraulikas.hero.btn1': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+            'hidraulikas.hero.btn2': { lv: 'Sazināties WhatsApp', en: 'Contact WhatsApp', ru: 'Связаться WhatsApp' },
+
+            'hidraulikas.diag.subtitle': {
+                lv: 'RŪPĪGA DIAGNOSTIKA', en: 'THOROUGH DIAGNOSTICS',
+                ru: 'ТЩАТЕЛЬНАЯ ДИАГНОСТИКА'
+            },
+            'hidraulikas.diag.title': {
+                lv: 'Spiediena testi un precīza defektācija',
+                en: 'Pressure tests and precise fault detection', ru: 'Испытания давлением и точное определение дефектов'
+            },
+            'hidraulikas.diag.p1': {
+                lv: 'Lai novērstu dīkstāvi, diagnostiku veicam ar specializētām mērierīcēm. Mēs mēram spiediena kritumu, plūsmu un temperatūru tieši sistēmā, identificējot pat slēptus sūkņu un vārstu bojājumus.',
+                en: 'To prevent downtime, we perform diagnostics with specialized measuring devices. We measure pressure drop, flow and temperature directly in the system, identifying even hidden pump and valve damage.',
+                ru: 'Чтобы предотвратить простои, мы проводим диагностику с помощью специализированных измерительных приборов. Мы измеряем падение давления, расход и температуру непосредственно в системе, выявляя даже скрытые повреждения насосов и клапанов.'
+            },
+            'hidraulikas.diag.p2': {
+                lv: 'Mūsu mērķis ir atrast patieso bojājuma cēloni, nevis vienkārši nomainīt detaļas. Pēc pārbaudes saņemsiet precīzu mezglu stāvokļa izvērtējumu un saskaņotu remonta tāmi.',
+                en: 'Our goal is to find the true cause of the failure, not just replace parts. After the inspection, you will receive a precise assessment of the component condition and a agreed repair estimate.',
+                ru: 'Наша цель – найти истинную причину неисправности, а не просто заменить детали. После проверки вы получите точную оценку состояния узлов и согласованную смету ремонта.'
+            },
+
+            'hidraulikas.cyl.subtitle': { lv: 'REMONTA SPEKTRS', en: 'REPAIR RANGE', ru: 'СПЕКТР РЕМОНТА' },
+            'hidraulikas.cyl.title': {
+                lv: 'Profesionāla cilindru un mezglu restaurācija',
+                en: 'Professional cylinder and component restoration',
+                ru: 'Профессиональное восстановление цилиндров и узлов'
+            },
+            'hidraulikas.cyl.desc': {
+                lv: 'Nodrošinām pilnu hidraulisko sistēmu atjaunošanas ciklu, izmantojot augstākās kvalitātes komponentus un materiālus.',
+                en: 'We provide a full cycle of hydraulic system restoration using the highest quality components and materials.',
+                ru: 'Обеспечиваем полный цикл восстановления гидравлических систем с использованием компонентов и материалов высшего качества.'
+            },
+            'hidraulikas.cyl.card1.title': {
+                lv: 'Cilindru restaurācija', en: 'Cylinder restoration',
+                ru: 'Восстановление цилиндров'
+            },
+            'hidraulikas.cyl.card1.desc': {
+                lv: 'Veicam virzuļu, blīvslēgu un čaulu pilnu nomaiņu vai slīpēšanu, pilnībā atjaunojot rūpnīcas parametrus.',
+                en: 'We carry out complete replacement or grinding of pistons, seals and housings, fully restoring factory parameters.',
+                ru: 'Выполняем полную замену или шлифовку поршней, уплотнений и корпусов, полностью восстанавливая заводские параметры.'
+            },
+            'hidraulikas.cyl.card2.title': {
+                lv: 'Šļūteņu operatīva nomaiņa', en: 'Quick hose replacement',
+                ru: 'Оперативная замена шлангов'
+            },
+            'hidraulikas.cyl.card2.desc': {
+                lv: 'Izgatavojam un mainām augstspiediena šļūtenes un savienojumus uz vietas, izmantojot īpaši izturīgus materiālus.',
+                en: 'We manufacture and replace high-pressure hoses and connections on site using highly durable materials.',
+                ru: 'Изготавливаем и заменяем шланги высокого давления и соединения на месте с использованием особо прочных материалов.'
+            },
+            'hidraulikas.cyl.card3.title': {
+                lv: 'Slodzes testi un pārbaude', en: 'Load tests and inspection',
+                ru: 'Испытания под нагрузкой и проверка'
+            },
+            'hidraulikas.cyl.card3.desc': {
+                lv: 'Katrs atjaunotais mezgls tiek pārbaudīts uz hidrauliskā stenda zem maksimālās darba slodzes un spiediena.',
+                en: 'Each restored component is tested on a hydraulic stand under maximum working load and pressure.',
+                ru: 'Каждый восстановленный узел испытывается на гидравлическом стенде под максимальной рабочей нагрузкой и давлением.'
+            },
+
+            'hidraulikas.cta.title': {
+                lv: 'Novērsiet tehnikas dīkstāvi jau šodien',
+                en: 'Prevent equipment downtime today', ru: 'Предотвратите простой техники уже сегодня'
+            },
+            'hidraulikas.cta.desc': {
+                lv: 'Piesakiet hidrauliskās sistēmas diagnostiku vai remontu. Mūsu inženieri nodrošinās ātru mezglu atjaunošanu un garantētu izturību.',
+                en: 'Request diagnostics or repair of the hydraulic system. Our engineers will ensure quick component restoration and guaranteed durability.',
+                ru: 'Закажите диагностику или ремонт гидравлической системы. Наши инженеры обеспечат быстрое восстановление узлов и гарантированную прочность.'
+            },
+            'hidraulikas.cta.btn': {
+                lv: 'Pieteikt hidraulikas remontu', en: 'Request hydraulic repair',
+                ru: 'Заказать ремонт гидравлики'
+            },
+
+            'manipulatoru.hero.subtitle': {
+                lv: 'Hidraulikas serviss', en: 'Hydraulic service',
+                ru: 'Гидравлический сервис'
+            },
+            'manipulatoru.hero.title': {
+                lv: 'Profesionāls manipulatoru remonts',
+                en: 'Professional manipulator repair', ru: 'Профессиональный ремонт манипуляторов'
+            },
+            'manipulatoru.hero.title.highlight': {
+                lv: 'manipulatoru remonts', en: 'manipulator repair',
+                ru: 'манипуляторов'
+            },
+            'manipulatoru.hero.desc': {
+                lv: 'Veicam hidromanipulatoru un meža tehnikas celtņu mezglu restaurāciju, elektronikas diagnostiku un pilnu hidraulikas spiediena testēšanu dīkstāves novēršanai.',
+                en: 'We perform restoration of hydraulic manipulators and forestry crane components, electronics diagnostics and full hydraulic pressure testing to prevent downtime.',
+                ru: 'Выполняем восстановление узлов гидроманипуляторов и кранов лесной техники, диагностику электроники и полное испытание гидравлики под давлением для предотвращения простоев.'
+            },
+            'manipulatoru.hero.btn1': {
+                lv: 'Sazināties ar servisu', en: 'Contact service',
+                ru: 'Связаться с сервисом'
+            },
+            'manipulatoru.hero.btn2': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'manipulatoru.types.subtitle': { lv: 'Tehnikas veidi', en: 'Equipment types', ru: 'Типы техники' },
+            'manipulatoru.types.title': {
+                lv: 'Remontējam visu veidu manipulatorus',
+                en: 'We repair all types of manipulators', ru: 'Ремонтируем все типы манипуляторов'
+            },
+            'manipulatoru.types.desc': {
+                lv: 'Mūsu specializētā darbnīca Rīgā ir pilnībā aprīkota ar moderniem stendiem dažādu zīmolu un sarežģītības pakāpju hidraulisko celtņu restaurācijai un regulārai apkopei.',
+                en: 'Our specialized workshop in Riga is fully equipped with modern stands for the restoration and regular maintenance of hydraulic cranes of various brands and complexity levels.',
+                ru: 'Наша специализированная мастерская в Риге полностью оснащена современными стендами для восстановления и регулярного обслуживания гидравлических кранов различных марок и уровней сложности.'
+            },
+            'manipulatoru.types.card1.title': {
+                lv: 'Kokvedēju manipulatori', en: 'Timber loading manipulators',
+                ru: 'Лесовозные манипуляторы'
+            },
+            'manipulatoru.types.card1.desc': {
+                lv: 'Pilna hidraulisko sistēmu restaurācija un strēles metināšana smagos darba apstākļos strādājošai meža tehnikai, garantējot mezglu ilgmūžību un maksimālu izturību ikdienas darbā.',
+                en: 'Full restoration of hydraulic systems and boom welding for forestry equipment operating in heavy conditions, ensuring component longevity and maximum durability in daily work.',
+                ru: 'Полное восстановление гидравлических систем и сварка стрелы для лесной техники, работающей в тяжелых условиях, обеспечивая долговечность узлов и максимальную прочность в повседневной работе.'
+            },
+            'manipulatoru.types.card2.title': {
+                lv: 'Būvniecības celtņi', en: 'Construction cranes',
+                ru: 'Строительные краны'
+            },
+            'manipulatoru.types.card2.desc': {
+                lv: 'Elektronisko vadības bloku diagnostika, drošības vārstu kalibrēšana un mehānisko mezglu bušu nomaiņa drošam un stabilam darbam augstas slodzes apstākļos.',
+                en: 'Diagnostics of electronic control units, safety valve calibration and replacement of mechanical component bushings for safe and stable operation under high load conditions.',
+                ru: 'Диагностика электронных блоков управления, калибровка предохранительных клапанов и замена втулок механических узлов для безопасной и стабильной работы в условиях высоких нагрузок.'
+            },
+            'manipulatoru.types.card3.title': {
+                lv: 'Pašizgāzēju hidraulika', en: 'Dump truck hydraulics',
+                ru: 'Гидравлика самосвалов'
+            },
+            'manipulatoru.types.card3.desc': {
+                lv: 'Sūkņu remonts, hidraulisko cilindru blīvslēgu maiņa un augstspiediena šļūteņu izgatavošana uz vietas ātrai tehnikas atgriešanai darba apritē bez liekiem zaudējumiem.',
+                en: 'Pump repair, hydraulic cylinder seal replacement and on-site manufacturing of high-pressure hoses for quick return of equipment to operation without unnecessary losses.',
+                ru: 'Ремонт насосов, замена уплотнений гидроцилиндров и изготовление шлангов высокого давления на месте для быстрого возврата техники в работу без лишних потерь.'
+            },
+
+            'manipulatoru.safety.subtitle': {
+                lv: 'Drošības standarti', en: 'Safety standards',
+                ru: 'Стандарты безопасности'
+            },
+            'manipulatoru.safety.title': {
+                lv: 'Sertificēti slodzes testi un drošība',
+                en: 'Certified load tests and safety', ru: 'Сертифицированные испытания под нагрузкой и безопасность'
+            },
+            'manipulatoru.safety.desc': {
+                lv: 'Katrs atjaunotais manipulators pirms nodošanas ekspluatācijā tiek pakļauts stingriem hidrauliskā spiediena un slodzes testiem. Mēs garantējam metināšanas šuvju izturību un elektronisko drošības sistēmu precīzu darbību reālos apstākļos.',
+                en: 'Each restored manipulator is subjected to strict hydraulic pressure and load tests before commissioning. We guarantee the strength of welds and precise operation of electronic safety systems in real conditions.',
+                ru: 'Каждый восстановленный манипулятор перед вводом в эксплуатацию подвергается строгим испытаниям гидравлическим давлением и нагрузкой. Мы гарантируем прочность сварных швов и точную работу электронных систем безопасности в реальных условиях.'
+            },
+
+            'manipulatoru.cta.title': {
+                lv: 'Novērsiet dīkstāvi laicīgi', en: 'Prevent downtime in time',
+                ru: 'Предотвратите простой вовремя'
+            },
+            'manipulatoru.cta.desc': {
+                lv: 'Sazinieties ar mūsu servisa inženieriem jau šodien, lai pieteiktu steidzamu diagnostiku vai plānotu hidrauliskās sistēmas apkopi dīkstāves risku pilnīgai novēršanai.',
+                en: 'Contact our service engineers today to request urgent diagnostics or scheduled hydraulic system maintenance to completely prevent downtime risks.',
+                ru: 'Свяжитесь с нашими сервисными инженерами сегодня, чтобы заказать срочную диагностику или плановое обслуживание гидравлической системы для полного предотвращения рисков простоя.'
+            },
+            'manipulatoru.cta.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'metinasanas.hero.subtitle': {
+                lv: 'Metāla restaurācija', en: 'Metal restoration',
+                ru: 'Восстановление металла'
+            },
+            'metinasanas.hero.title': {
+                lv: 'Profesionāli metināšanas darbi smagajai tehnikai',
+                en: 'Professional welding for heavy equipment', ru: 'Профессиональные сварочные работы для тяжелой техники'
+            },
+            'metinasanas.hero.title.highlight': {
+                lv: 'metināšanas darbi', en: 'welding',
+                ru: 'сварочные работы'
+            },
+            'metinasanas.hero.desc': {
+                lv: 'Atjaunojam kravas auto rāmjus, virsbūves un hidrauliskos mezglus. Nodrošinām augstāko šuvju izturību un precīzu ģeometrijas atjaunošanu.',
+                en: 'We restore truck frames, bodies and hydraulic components. We provide the highest weld strength and precise geometry restoration.',
+                ru: 'Восстанавливаем рамы грузовиков, кузова и гидравлические узлы. Обеспечиваем высочайшую прочность швов и точное восстановление геометрии.'
+            },
+            'metinasanas.hero.btn1': {
+                lv: 'Sazināties ar metinātāju', en: 'Contact the welder',
+                ru: 'Связаться со сварщиком'
+            },
+            'metinasanas.hero.btn2': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'metinasanas.types.subtitle': { lv: 'Mūsu kompetence', en: 'Our competence', ru: 'Наша компетенция' },
+            'metinasanas.types.title': {
+                lv: 'Specializētie metināšanas pakalpojumi',
+                en: 'Specialized welding services', ru: 'Специализированные сварочные услуги'
+            },
+            'metinasanas.types.desc': {
+                lv: 'Pielietojam specifiskas tehnoloģijas un augstvērtīgus materiālus, lai nodrošinātu maksimālu konstrukciju izturību ekstremālas slodzes apstākļos.',
+                en: 'We apply specific technologies and high-quality materials to ensure maximum structural strength under extreme load conditions.',
+                ru: 'Применяем специфические технологии и высококачественные материалы для обеспечения максимальной прочности конструкций в условиях экстремальных нагрузок.'
+            },
+            'metinasanas.types.card1.title': {
+                lv: 'Alumīnija metināšana', en: 'Aluminum welding',
+                ru: 'Сварка алюминия'
+            },
+            'metinasanas.types.card1.desc': {
+                lv: 'TIG un MIG metināšana alumīnija tvertnēm, bortiem un speciālajām detaļām ar pilnu hermētiskuma kontroli.',
+                en: 'TIG and MIG welding of aluminum tanks, sides and special parts with full leak-tightness control.',
+                ru: 'TIG и MIG сварка алюминиевых цистерн, бортов и специальных деталей с полным контролем герметичности.'
+            },
+            'metinasanas.types.card2.title': { lv: 'Rāmju remonts', en: 'Frame repair', ru: 'Ремонт рам' },
+            'metinasanas.types.card2.desc': {
+                lv: 'Kravas automašīnu un piekabju nesošo rāmju plaisu metināšana, stiprināšana un ģeometrijas atjaunošana.',
+                en: 'Welding of cracks, reinforcement and geometry restoration of load-bearing frames of trucks and trailers.',
+                ru: 'Сварка трещин, усиление и восстановление геометрии несущих рам грузовых автомобилей и прицепов.'
+            },
+            'metinasanas.types.card3.title': {
+                lv: 'Tērauda konstrukcijas', en: 'Steel structures',
+                ru: 'Стальные конструкции'
+            },
+            'metinasanas.types.card3.desc': {
+                lv: 'Nodilušo kausu, manipulatoru un citu smagās tehnikas aktīvo mezglu pastiprināšana ar nodilumizturīgiem materiāliem.',
+                en: 'Reinforcement of worn buckets, manipulators and other active components of heavy equipment with wear-resistant materials.',
+                ru: 'Усиление изношенных ковшей, манипуляторов и других активных узлов тяжелой техники износостойкими материалами.'
+            },
+
+            'metinasanas.durability.subtitle': {
+                lv: 'Drošības standarti', en: 'Safety standards',
+                ru: 'Стандарты безопасности'
+            },
+            'metinasanas.durability.title': {
+                lv: 'Garantēta šuvju izturība', en: 'Guaranteed weld strength',
+                ru: 'Гарантированная прочность швов'
+            },
+            'metinasanas.durability.p1': {
+                lv: 'Katrs rāmja vai nesošās konstrukcijas remonts tiek pakļauts stingrai kvalitātes kontrolei. Mēs veicam šuvju ultraskaņas pārbaudes un slodzes testus, lai garantētu drošu ekspluatāciju pat maksimālas slodzes apstākļos.',
+                en: 'Each repair of a frame or load-bearing structure is subject to strict quality control. We perform ultrasonic weld inspections and load tests to guarantee safe operation even under maximum load conditions.',
+                ru: 'Каждый ремонт рамы или несущей конструкции подвергается строгому контролю качества. Мы проводим ультразвуковой контроль швов и испытания под нагрузкой, чтобы гарантировать безопасную эксплуатацию даже в условиях максимальных нагрузок.'
+            },
+            'metinasanas.durability.p2': {
+                lv: 'Mūsu sertificētie metinātāji strādā ar profesionālām iekārtām, nodrošinot metāla struktūras viendabīgumu un novēršot atkārtotu plaisu veidošanos vājajās vietās.',
+                en: 'Our certified welders work with professional equipment, ensuring the homogeneity of the metal structure and preventing the formation of repeated cracks in weak spots.',
+                ru: 'Наши сертифицированные сварщики работают с профессиональным оборудованием, обеспечивая однородность структуры металла и предотвращая образование повторных трещин в слабых местах.'
+            },
+
+            'metinasanas.cta.title': {
+                lv: 'Novērsiet tehnikas dīkstāvi laicīgi',
+                en: 'Prevent equipment downtime in time', ru: 'Предотвратите простой техники вовремя'
+            },
+            'metinasanas.cta.desc': {
+                lv: 'Sazinieties ar mūsu speciālistiem, lai saskaņotu bojājumu diagnostiku un pieteiktu nepieciešamos metināšanas darbus mūsu servisā.',
+                en: 'Contact our specialists to schedule fault diagnostics and order the necessary welding work at our service.',
+                ru: 'Свяжитесь с нашими специалистами, чтобы согласовать диагностику повреждений и заказать необходимые сварочные работы в нашем сервисе.'
+            },
+            'metinasanas.cta.btn': { lv: 'Pieteikt remontu', en: 'Request repair', ru: 'Заказать ремонт' },
+
+            'kontakti.hero.subtitle': {
+                lv: '/ AK9 SERVISA CENTRS', en: '/ AK9 SERVICE CENTER',
+                ru: '/ СЕРВИСНЫЙ ЦЕНТР AK9'
+            },
+            'kontakti.hero.title': {
+                lv: 'Operatīvs smagās tehnikas remonts', en: 'Prompt heavy equipment repair',
+                ru: 'Оперативный ремонт тяжелой техники'
+            },
+            'kontakti.hero.title.highlight': { lv: 'Operatīvs', en: 'Prompt', ru: 'Оперативный' },
+            'kontakti.hero.desc': {
+                lv: 'Sazinieties ar mūsu inženieriem, lai pieteiktu steidzamu diagnostiku, hidraulikas mezglu restaurāciju vai dzinēja kapitālo remontu. Mēs nodrošinām precīzu problēmu noteikšanu un garantējam minimālu dīkstāvi jūsu biznesam.',
+                en: 'Contact our engineers to request urgent diagnostics, hydraulic component restoration or engine overhaul. We ensure accurate problem identification and guarantee minimal downtime for your business.',
+                ru: 'Свяжитесь с нашими инженерами, чтобы заказать срочную диагностику, восстановление гидравлических узлов или капитальный ремонт двигателя. Мы обеспечиваем точное определение проблем и гарантируем минимальный простой для вашего бизнеса.'
+            },
+            'kontakti.hero.btn1': { lv: 'Zvanīt tūlīt', en: 'Call now', ru: 'Позвонить сейчас' },
+            'kontakti.hero.btn2': { lv: 'Sazināties WhatsApp', en: 'Contact WhatsApp', ru: 'Связаться WhatsApp' },
+
+            'kontakti.info.subtitle': { lv: 'MŪSU ADRESE', en: 'OUR ADDRESS', ru: 'НАШ АДРЕС' },
+            'kontakti.info.title': {
+                lv: 'Plaša teritorija ritošajai daļai', en: 'Spacious area for running gear',
+                ru: 'Просторная территория для ходовой части'
+            },
+            'kontakti.info.desc': {
+                lv: 'AK9 servisa centrs atrodas stratēģiski izdevīgā vietā ar plašu teritoriju. Tā ir pilnībā pielāgota smagā transporta, puspiekabju un speciālās tehnikas brīvai iebraukšanai, manevrēšanai un drošai novietošanai.',
+                en: 'AK9 service center is located in a strategically advantageous location with a spacious area. It is fully adapted for free entry, maneuvering and safe parking of heavy vehicles, semi-trailers and special equipment.',
+                ru: 'Сервисный центр AK9 расположен в стратегически выгодном месте с просторной территорией. Он полностью адаптирован для свободного въезда, маневрирования и безопасной парковки тяжелого транспорта, полуприцепов и специальной техники.'
+            },
+            'kontakti.info.stat1.val': { lv: '15 min', en: '15 min', ru: '15 мин' },
+            'kontakti.info.stat1.label': {
+                lv: 'reakcijas laiks pieteikumiem', en: 'response time to requests',
+                ru: 'время реакции на заявки'
+            },
+            'kontakti.info.stat2.val': { lv: '24/7', en: '24/7', ru: '24/7' },
+            'kontakti.info.stat2.label': {
+                lv: 'apsargāta teritorija tehnikai', en: 'secured area for equipment',
+                ru: 'охраняемая территория для техники'
+            },
+            'kontakti.info.stat3.val': { lv: '100%', en: '100%', ru: '100%' },
+            'kontakti.info.stat3.label': {
+                lv: 'Latvijas kapitāls un kvalitāte', en: 'Latvian capital and quality',
+                ru: 'Латвийский капитал и качество'
+            },
+
+            'toast.message': {
+                lv: 'Telefona numurs nokopēts starpliktuvē!', en: 'Phone number copied to clipboard!',
+                ru: 'Номер телефона скопирован в буфер обмена!'
+            },
+
+            'footer.brand': { lv: 'AK9', en: 'AK9', ru: 'AK9' },
+            'footer.brand.desc': {
+                lv: 'Smagās tehnikas un hidraulikas servisa centrs',
+                en: 'Heavy equipment and hydraulic service center',
+                ru: 'Сервисный центр тяжелой техники и гидравлики'
+            },
+            'footer.sections': { lv: 'SADAĻAS', en: 'SECTIONS', ru: 'РАЗДЕЛЫ' },
+            'footer.contacts.title': { lv: 'SAZIŅAI', en: 'CONTACT', ru: 'КОНТАКТЫ' },
+            'footer.contacts.phone': {
+                lv: 'Tālrunis: +371 20000000', en: 'Phone: +371 20000000',
+                ru: 'Телефон: +371 20000000'
+            },
+            'footer.contacts.email': {
+                lv: 'E-pasts: info@ak9.lv', en: 'Email: info@ak9.lv',
+                ru: 'Email: info@ak9.lv'
+            },
+            'footer.contacts.address': { lv: 'Rīga, Latvija', en: 'Riga, Latvia', ru: 'Рига, Латвия' },
+            'footer.contacts.hours': {
+                lv: 'Darba laiks: P.-Piektd. 8:00 - 17:00', en: 'Working hours: Mon-Fri 8:00 - 17:00',
+                ru: 'Часы работы: Пн-Пт 8:00 - 17:00'
+            }
+        };
+
+        let currentLang = 'lv';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang]) {
+                    el.innerHTML = translations[key][lang];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[key] && translations[key][lang]) {
+                    el.placeholder = translations[key][lang];
+                }
+            });
+            document.querySelectorAll('#langDropdown a, #mobileLangDropdown a').forEach(a => {
+                a.style.fontWeight = (a.getAttribute('data-lang') === lang) ? 'bold' : 'normal';
+            });
+            localStorage.setItem('ak9-lang', lang);
+        }
+
+        const savedLang = localStorage.getItem('ak9-lang') || 'lv';
+        document.addEventListener('DOMContentLoaded', function () {
+            setLanguage(savedLang);
+        });
+
+        var burger = document.getElementById('burger');
+        var mobileMenu = document.getElementById('mobileMenu');
+        burger.addEventListener('click', function () {
+            burger.classList.toggle('burger--open');
+            mobileMenu.classList.toggle('header__mobile-menu--open');
+        });
+
+        function closeMobileMenu() {
+            burger.classList.remove('burger--open');
+            mobileMenu.classList.remove('header__mobile-menu--open');
+        }
+        var dropdownToggle = document.getElementById('mobileDropdownToggle');
+        var dropdown = document.getElementById('mobileDropdown');
+        if (dropdownToggle && dropdown) {
+            dropdownToggle.addEventListener('click', function () {
+                dropdownToggle.classList.toggle('header__mobile-dropdown-toggle--open');
+                dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+        var mobileLangToggle = document.getElementById('mobileLangToggle');
+        var mobileLangDropdown = document.getElementById('mobileLangDropdown');
+        if (mobileLangToggle && mobileLangDropdown) {
+            mobileLangToggle.addEventListener('click', function () {
+                mobileLangToggle.classList.toggle('header__mobile-dropdown-toggle--open');
+                mobileLangDropdown.style.display = mobileLangDropdown.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+
+        var pages = {
+            home: document.getElementById('page-home'),
+            about: document.getElementById('page-about'),
+            pakalpojumi: document.getElementById('page-pakalpojumi'),
+            'kravas-auto-remonts': document.getElementById('page-kravas-auto-remonts'),
+            'hidraulikas-remonts': document.getElementById('page-hidraulikas-remonts'),
+            'manipulatoru-remonts': document.getElementById('page-manipulatoru-remonts'),
+            'metinasanas-darbi': document.getElementById('page-metinasanas-darbi'),
+            kontakti: document.getElementById('page-kontakti')
+        };
+
+        function showPage(pageId) {
+            Object.values(pages).forEach(function (p) { if (p) p.classList.remove('active'); });
+            if (pages[pageId]) pages[pageId].classList.add('active');
+            document.querySelectorAll('.header__nav-list a[data-page]').forEach(function (link) {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            document.querySelectorAll('.header__mobile-menu a[data-page]').forEach(function (link) {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            closeMobileMenu();
+            setTimeout(function () {
+                var newActive = pages[pageId];
+                if (newActive) {
+                    var fades = newActive.querySelectorAll('.fade');
+                    fades.forEach(function (el) { el.classList.add('active'); });
+                }
+            }, 100);
+        }
+        showPage('home');
+
+        var fadeElements = document.querySelectorAll('.fade');
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        fadeElements.forEach(function (el) { observer.observe(el); });
+        var originalShowPage = showPage;
+        showPage = function (pageId) {
+            originalShowPage(pageId);
+            document.querySelectorAll('.fade:not(.active)').forEach(function (el) { observer.observe(el); });
+        };
+        document.querySelectorAll('.fade:not(.active)').forEach(function (el) { observer.observe(el); });
+    </script>
+</body>
+</html>
